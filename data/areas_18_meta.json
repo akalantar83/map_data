@@ -1,0 +1,259 @@
+[
+ {
+  "osm_id": "relation/13895268",
+  "name": "ناحیه ۵",
+  "level": "10",
+  "level_fa": "ناحیه",
+  "place": "quarter",
+  "area_km2": 11.682,
+  "note": "در OSM مرز خلیج فارس، ناحیه ۵ یکسان رسم شده است",
+  "centroid": [
+   51.25962,
+   35.66413
+  ]
+ },
+ {
+  "osm_id": "relation/21292192",
+  "name": "ناحیه ۴",
+  "level": "10",
+  "level_fa": "ناحیه",
+  "place": "quarter",
+  "area_km2": 8.98,
+  "centroid": [
+   51.30082,
+   35.66067
+  ]
+ },
+ {
+  "osm_id": "relation/21292190",
+  "name": "ناحیه ۲",
+  "level": "10",
+  "level_fa": "ناحیه",
+  "place": "quarter",
+  "area_km2": 6.686,
+  "centroid": [
+   51.3309,
+   35.63503
+  ]
+ },
+ {
+  "osm_id": "relation/21292191",
+  "name": "ناحیه ۳",
+  "level": "10",
+  "level_fa": "ناحیه",
+  "place": "quarter",
+  "area_km2": 6.439,
+  "centroid": [
+   51.30964,
+   35.64513
+  ]
+ },
+ {
+  "osm_id": "relation/21292189",
+  "name": "ناحیه ۱",
+  "level": "10",
+  "level_fa": "ناحیه",
+  "place": "quarter",
+  "area_km2": 4.371,
+  "centroid": [
+   51.33839,
+   35.65723
+  ]
+ },
+ {
+  "osm_id": "relation/8321782",
+  "name": "خلیج فارس",
+  "level": "11",
+  "level_fa": "محله",
+  "place": "neighbourhood",
+  "area_km2": 11.682,
+  "zone": "ناحیه ۵",
+  "note": "در OSM مرز خلیج فارس، ناحیه ۵ یکسان رسم شده است",
+  "centroid": [
+   51.25962,
+   35.66413
+  ]
+ },
+ {
+  "osm_id": "relation/8321732",
+  "name": "شهید رجایی",
+  "level": "11",
+  "level_fa": "محله",
+  "place": "neighbourhood",
+  "area_km2": 4.632,
+  "zone": "ناحیه ۲",
+  "centroid": [
+   51.3276,
+   35.63192
+  ]
+ },
+ {
+  "osm_id": "relation/8321725",
+  "name": "هفده شهریور",
+  "level": "11",
+  "level_fa": "محله",
+  "place": "neighbourhood",
+  "area_km2": 4.085,
+  "zone": "ناحیه ۴",
+  "centroid": [
+   51.29468,
+   35.66754
+  ]
+ },
+ {
+  "osm_id": "relation/8321724",
+  "name": "یافت آباد جنوبی",
+  "level": "11",
+  "level_fa": "محله",
+  "place": "neighbourhood",
+  "area_km2": 3.448,
+  "zone": "ناحیه ۳",
+  "centroid": [
+   51.30058,
+   35.64287
+  ]
+ },
+ {
+  "osm_id": "relation/8321733",
+  "name": "صاحب الزمان",
+  "level": "11",
+  "level_fa": "محله",
+  "place": "neighbourhood",
+  "area_km2": 2.991,
+  "zone": "ناحیه ۳",
+  "centroid": [
+   51.32171,
+   35.64984
+  ]
+ },
+ {
+  "osm_id": "relation/8321726",
+  "name": "شهرک امام خمینی",
+  "level": "11",
+  "level_fa": "محله",
+  "place": "neighbourhood",
+  "area_km2": 1.832,
+  "zone": "ناحیه ۴",
+  "centroid": [
+   51.31381,
+   35.66249
+  ]
+ },
+ {
+  "osm_id": "relation/8321642",
+  "name": "شهرک ولیعصر جنوبی",
+  "level": "11",
+  "level_fa": "محله",
+  "place": "neighbourhood",
+  "area_km2": 1.712,
+  "zone": "ناحیه ۲",
+  "centroid": [
+   51.34487,
+   35.6421
+  ]
+ },
+ {
+  "osm_id": "relation/8321718",
+  "name": "حسینی",
+  "level": "11",
+  "level_fa": "محله",
+  "place": "neighbourhood",
+  "area_km2": 1.501,
+  "zone": "ناحیه ۱",
+  "centroid": [
+   51.32552,
+   35.66275
+  ]
+ },
+ {
+  "osm_id": "relation/8321723",
+  "name": "سعید آباد",
+  "level": "11",
+  "level_fa": "محله",
+  "place": "neighbourhood",
+  "area_km2": 1.452,
+  "zone": "ناحیه ۴",
+  "centroid": [
+   51.28772,
+   35.65341
+  ]
+ },
+ {
+  "osm_id": "relation/8321719",
+  "name": "شاد آباد",
+  "level": "11",
+  "level_fa": "محله",
+  "place": "neighbourhood",
+  "area_km2": 1.191,
+  "zone": "ناحیه ۴",
+  "centroid": [
+   51.2986,
+   35.65641
+  ]
+ },
+ {
+  "osm_id": "relation/8321701",
+  "name": "بهداشت",
+  "level": "11",
+  "level_fa": "محله",
+  "place": "neighbourhood",
+  "area_km2": 1.1,
+  "zone": "ناحیه ۱",
+  "centroid": [
+   51.33864,
+   35.65671
+  ]
+ },
+ {
+  "osm_id": "relation/9167419",
+  "name": "شهرک ولیعصر شمالی",
+  "level": "11",
+  "level_fa": "محله",
+  "place": "neighbourhood",
+  "area_km2": 1.028,
+  "zone": "ناحیه ۱",
+  "centroid": [
+   51.34046,
+   35.64998
+  ]
+ },
+ {
+  "osm_id": "relation/8321643",
+  "name": "تولید دارو",
+  "level": "11",
+  "level_fa": "محله",
+  "place": "neighbourhood",
+  "area_km2": 0.743,
+  "zone": "ناحیه ۱",
+  "centroid": [
+   51.3382,
+   35.66405
+  ]
+ },
+ {
+  "osm_id": "relation/9167418",
+  "name": "شمس آباد",
+  "level": "11",
+  "level_fa": "محله",
+  "place": "neighbourhood",
+  "area_km2": 0.42,
+  "zone": "ناحیه ۴",
+  "centroid": [
+   51.30757,
+   35.65763
+  ]
+ },
+ {
+  "osm_id": "relation/8321629",
+  "name": "شهرک صادقیه",
+  "level": "11",
+  "level_fa": "محله",
+  "place": "neighbourhood",
+  "area_km2": 0.341,
+  "zone": "ناحیه ۲",
+  "centroid": [
+   51.35131,
+   35.63799
+  ]
+ }
+]

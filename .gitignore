@@ -1,0 +1,11 @@
+# Large raw OSM extract (220 MB, downloaded from Geofabrik) - GitHub rejects files over 100 MB
+data/iran.osm.pbf
+
+# Intermediate caches and logs
+data/node_coords*.pkl
+data/*.log
+
+# Python
+.venv/
+__pycache__/
+*.pyc

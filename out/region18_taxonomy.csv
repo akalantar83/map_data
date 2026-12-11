@@ -1,0 +1,285 @@
+﻿group,category_code,fa,en,count
+معابر و علائم ترافیکی,residential,خیابان مسکونی,Residential,2523
+معابر و علائم ترافیکی,footway,پیاده‌رو,Footway,1041
+ساختمان و عارضه,yes,ساختمان,Building,719
+معابر و علائم ترافیکی,service,راه دسترسی,Service,363
+معابر و علائم ترافیکی,tertiary,خیابان محلی,Tertiary,323
+ساختمان و عارضه,apartments,مجتمع مسکونی,Apartments,310
+ساختمان و عارضه,industrial,ساختمان صناعتی,Industrial,262
+سایر,other,نامشخص,Other,172
+حمل‌ونقل,platform,سکوی ایستگاه,Platform,138
+معابر و علائم ترافیکی,primary,خیابان اصلی,Primary,121
+معابر و علائم ترافیکی,secondary,خیابان,Secondary,114
+معابر و علائم ترافیکی,crossing,گذر عابر,Crossing,109
+ورزش، تفریح و فرهنگ,pitch,زمین ورزشی,Pitch,104
+ورزش، تفریح و فرهنگ,park,پارک,Park,104
+آموزش,school,مدرسه,School,102
+فضای سبز و کاربری زمین,grass,چمن,Grass,87
+معابر و علائم ترافیکی,steps,پله,Steps,87
+معابر و علائم ترافیکی,primary_link,رمپ خیابان اصلی,Primary Link,79
+اداری و عمومی,company,شرکت,Company,77
+معابر و علائم ترافیکی,trunk_link,رمپ بزرگراه,Trunk Link,63
+معابر و علائم ترافیکی,tertiary_link,رمپ خیابان محلی,Tertiary Link,62
+معابر و علائم ترافیکی,unclassified,معبر,Unclassified,62
+حمل‌ونقل,rail,ریل راه‌آهن,Rail,61
+مذهبی,place_of_worship,محل عبادت,Place Of Worship,56
+معابر و علائم ترافیکی,trunk,بزرگراه,Trunk,55
+فضای سبز و کاربری زمین,industrial,صناعتی,Industrial,54
+خدمات شهری و مالی,bank,بانک,Bank,46
+خرید و تجارت,car_repair,تعمیرگاه خودرو,Car Repair,44
+فضای سبز و کاربری زمین,tree_row,ردیف درخت,Tree Row,44
+معابر و علائم ترافیکی,secondary_link,رمپ خیابان,Secondary Link,42
+معابر و علائم ترافیکی,construction,در حال ساخت,Construction,36
+خرید و تجارت,convenience,بقالی,Convenience,35
+حمل‌ونقل,switch,سوزن ریل,Switch,34
+ساختمان و عارضه,works,کارگاه,Works,33
+آموزش,school,ساختمان مدرسه,School,32
+خرید و تجارت,bakery,نانوایی,Bakery,32
+ساختمان و عارضه,neighbourhood,محله (نقطه),Neighbourhood,32
+معابر و علائم ترافیکی,street_lamp,چراغ خیابان,Street Lamp,31
+معابر و علائم ترافیکی,motorway_junction,تقاطع بزرگراه,Motorway Junction,30
+خرید و تجارت,furniture,مبلمان,Furniture,29
+خرید و تجارت,yes,ساختمان,Building,28
+معابر و علائم ترافیکی,speed_camera,دوربین سرعت,Speed Camera,28
+ورزش، تفریح و فرهنگ,playground,زمین بازی,Playground,28
+خرید و تجارت,hardware,ابزارفروشی,Hardware,27
+خوراک و نوشیدنی,restaurant,رستوران,Restaurant,26
+فضای سبز و کاربری زمین,residential,زمین مسکونی,Residential,26
+خرید و تجارت,supermarket,سوپرمارکت,Supermarket,25
+اداری و عمومی,government,سازمان دولتی,Government,24
+حمل‌ونقل,parking,پارکینگ,Parking,24
+معابر و علائم ترافیکی,block,بلوک شهری,Block,24
+خرید و تجارت,trade,فروشگاه صنعتی,Trade,23
+ساختمان و عارضه,tower,برج,Tower,22
+خدمات شهری و مالی,atm,خودپرداز,ATM,21
+خرید و تجارت,greengrocer,میوه‌فروشی,Greengrocer,20
+سلامت و درمان,pharmacy,داروخانه,Pharmacy,20
+خدمات شهری و مالی,toilets,سرویس بهداشتی,Toilets,19
+خرید و تجارت,beauty,آرایشگاه زنانه,Beauty,19
+ورزش، تفریح و فرهنگ,sports_centre,مجموعه ورزشی,Sports Centre,19
+فضای سبز و کاربری زمین,water,آب,Water,18
+فضای سبز و کاربری زمین,forest,جنگل,Forest,18
+معابر و علائم ترافیکی,wall,دیوار,Wall,18
+خرید و تجارت,wholesale,عمده‌فروشی,Wholesale,17
+خوراک و نوشیدنی,cafe,کافه,Cafe,17
+خرید و تجارت,car_parts,لوازم یدکی,Car Parts,16
+ساختمان و عارضه,line,خط,Line,16
+خرید و تجارت,hairdresser,آرایشگاه,Hairdresser,15
+خوراک و نوشیدنی,fast_food,فست‌فود,Fast Food,15
+فضای سبز و کاربری زمین,farmland,زمین کشاورزی,Farmland,15
+معابر و علائم ترافیکی,gate,درب,Gate,15
+خرید و تجارت,repair,تعمیرات,Repair,12
+فضای سبز و کاربری زمین,commercial,تجاری,Commercial,11
+معابر و علائم ترافیکی,traffic_signals,چراغ راهنمایی,Traffic Signals,11
+اداری و عمومی,police,کلانتری,Police,10
+حمل‌ونقل,helipad,پد بالگرد,Helipad,10
+ساختمان و عارضه,roof,سقف,Roof,10
+ساختمان و عارضه,quarter,ناحیه (نقطه),Quarter,10
+سلامت و درمان,laboratory,آزمایشگاه,Laboratory,10
+سلامت و درمان,clinic,درمانگاه,Clinic,10
+معابر و علائم ترافیکی,track,پیست,Track,10
+ورزش، تفریح و فرهنگ,garden,باغ,Garden,10
+اداری و عمومی,insurance,بیمه,Insurance,9
+حمل‌ونقل,buffer_stop,بافر ریل,Buffer Stop,9
+خرید و تجارت,houseware,لوازم خانه,Houseware,9
+خرید و تجارت,clothes,پوشاک,Clothes,9
+ساختمان و عارضه,water_tower,برج آب,Water Tower,9
+ساختمان و عارضه,commercial,ساختمان تجاری,Commercial,9
+معابر و علائم ترافیکی,entrance,ورودی,Entrance,9
+حمل‌ونقل,bus_station,پایانه اتوبوس,Bus Station,8
+سلامت و درمان,hospital,ساختمان بیمارستان,Hospital,8
+سلامت و درمان,doctor,پزشک,Doctor,8
+گردشگری,theme_park,شهربازی,Theme Park,8
+اداری و عمومی,estate_agent,مشاور املاک,Estate Agent,7
+خوراک و نوشیدنی,ice_cream,بستنی‌فروشی,Ice Cream,7
+ساختمان و عارضه,locality,آبادی,Locality,7
+ساختمان و عارضه,portal,دروازه,Portal,7
+اداری و عمومی,notary,دفترخانه,Notary,6
+حمل‌ونقل,taxi,تاکسی,Taxi,6
+حمل‌ونقل,fuel,پمپ بنزین,Petrol station,6
+خرید و تجارت,optician,عینک‌فروشی,Optician,6
+خرید و تجارت,department_store,فروشگاه بزرگ,Department Store,6
+خرید و تجارت,dairy,لبنیات‌فروشی,Dairy,6
+خرید و تجارت,electrical,لوازم برقی صنعتی,Electrical,6
+خرید و تجارت,mall,مرکز خرید,Mall,6
+خرید و تجارت,car,نمایشگاه خودرو,Car,6
+ساختمان و عارضه,house,خانه,House,6
+ساختمان و عارضه,retail,خرده‌فروشی,Retail,6
+فضای سبز و کاربری زمین,grassland,علفزار,Grassland,6
+آموزش,driving_school,آموزشگاه رانندگی,Driving School,5
+آموزش,library,کتابخانه,Library,5
+اداری و عمومی,fire_station,آتش‌نشانی,Fire Station,5
+خدمات شهری و مالی,telephone,تلفن عمومی,Telephone,5
+خرید و تجارت,interior_decoration,دکوراسیون,Interior Decoration,5
+خرید و تجارت,pastry,شیرینی‌فروشی,Pastry,5
+خرید و تجارت,jewelry,طلا و جواهر,Jewelry,5
+خرید و تجارت,herbalist,عطاری,Herbalist,5
+خرید و تجارت,cosmetics,لوازم آرایشی,Cosmetics,5
+خرید و تجارت,pet,لوازم حیوانات,Pet,5
+خرید و تجارت,mobile_phone,موبایل,Mobile Phone,5
+خرید و تجارت,fabric,پارچه‌فروشی,Fabric,5
+خرید و تجارت,florist,گل‌فروشی,Florist,5
+ساختمان و عارضه,transformer,ترانس برق,Transformer,5
+ساختمان و عارضه,office,دفتر,Office,5
+سلامت و درمان,hospital,بیمارستان,Hospital,5
+معابر و علائم ترافیکی,yes,ساختمان,Building,5
+اداری و عمومی,water_utility,آبفا,Water Utility,4
+اداری و عمومی,yes,ساختمان,Building,4
+اداری و عمومی,townhall,شهرداری,Townhall,4
+اداری و عمومی,educational_institution,موسسه آموزشی,Educational Institution,4
+اقامت,apartment,آپارتمان مسافرتی,Apartment,4
+حمل‌ونقل,parking_entrance,ورودی پارکینگ,Parking Entrance,4
+خدمات شهری و مالی,car_wash,کارواش,Car Wash,4
+خرید و تجارت,butcher,قصابی,Butcher,4
+خرید و تجارت,kitchen,لوازم آشپزخانه,Kitchen,4
+خرید و تجارت,copyshop,کپی و پرینت,Copyshop,4
+ساختمان و عارضه,construction,در حال ساخت,Construction,4
+معابر و علائم ترافیکی,motorway_link,رمپ آزادراه,Motorway Link,4
+معابر و علائم ترافیکی,path,مسیر,Path,4
+ورزش، تفریح و فرهنگ,swimming_pool,استخر,Swimming Pool,4
+اداری و عمومی,courthouse,دادگاه,Courthouse,3
+خدمات شهری و مالی,drinking_water,آب آشامیدنی,Drinking Water,3
+خرید و تجارت,toys,اسباب‌بازی,Toys,3
+خرید و تجارت,fashion_accessories,اکسسوری,Fashion Accessories,3
+خرید و تجارت,bed,تشک و تخت,Bed,3
+خرید و تجارت,dry_cleaning,خشکشویی,Dry Cleaning,3
+خرید و تجارت,carpet,فرش,Carpet,3
+خرید و تجارت,confectionery,قنادی,Confectionery,3
+خرید و تجارت,stationery,لوازم‌التحریر,Stationery,3
+خرید و تجارت,estate_agent,مشاور املاک,Estate Agent,3
+خرید و تجارت,curtain,پرده,Curtain,3
+ساختمان و عارضه,square,میدان,Square,3
+ساختمان و عارضه,survey_point,نقطه نقشه‌برداری,Survey Point,3
+فضای سبز و کاربری زمین,meadow,مرغزار,Meadow,3
+مذهبی,mosque,مسجد,Mosque,3
+معابر و علائم ترافیکی,motorway,بزرگراه,Motorway,3
+ورزش، تفریح و فرهنگ,fitness_station,ایستگاه ورزش,Fitness Station,3
+ورزش، تفریح و فرهنگ,theatre,تئاتر,Theatre,3
+ورزش، تفریح و فرهنگ,stadium,ورزشگاه,Stadium,3
+آموزش,language_school,آموزشگاه زبان,Language School,2
+اداری و عمومی,ambulance_station,اورژانس,Ambulance Station,2
+اداری و عمومی,telecommunication,مخابرات,Telecommunication,2
+حمل‌ونقل,station,ایستگاه,Station,2
+حمل‌ونقل,parking_space,جای پارک,Parking Space,2
+حمل‌ونقل,construction,در حال ساخت,Construction,2
+حمل‌ونقل,abandoned,رهاشده,Abandoned,2
+حمل‌ونقل,stop_position,محل توقف,Stop Position,2
+حمل‌ونقل,subway_entrance,ورودی مترو,Subway Entrance,2
+خدمات شهری و مالی,marketplace,بازار,Marketplace,2
+خدمات شهری و مالی,internet_cafe,کافی‌نت,Internet Cafe,2
+خرید و تجارت,doityourself,ابزار و یراق,Doityourself,2
+خرید و تجارت,video_games,بازی رایانه‌ای,Video Games,2
+خرید و تجارت,laundry,خشکشویی,Laundry,2
+خرید و تجارت,computer,رایانه,Computer,2
+خرید و تجارت,paint,رنگ‌فروشی,Paint,2
+خرید و تجارت,musical_instrument,ساز,Musical Instrument,2
+خرید و تجارت,photo,عکاسی,Photo,2
+خرید و تجارت,electronics,لوازم برقی,Electronics,2
+خرید و تجارت,appliance,لوازم خانگی,Appliance,2
+خرید و تجارت,kiosk,کیوسک,Kiosk,2
+ساختمان و عارضه,district,بخش,District,2
+ساختمان و عارضه,county,شهرستان,County,2
+ساختمان و عارضه,flagpole,پرچم,Flagpole,2
+ساختمان و عارضه,substation,پست برق,Substation,2
+سایر خدمات,vehicle_inspection,معاینه فنی,Vehicle Inspection,2
+سلامت و درمان,dentist,دندانپزشک,Dentist,2
+فضای سبز و کاربری زمین,tree,درخت,Tree,2
+فضای سبز و کاربری زمین,quarry,معدن,Quarry,2
+معابر و علائم ترافیکی,traffic_island,جزیره ترافیکی,Traffic Island,2
+معابر و علائم ترافیکی,fence,حصار,Fence,2
+معابر و علائم ترافیکی,chain,زنجیر,Chain,2
+معابر و علائم ترافیکی,living_street,معبر آرام,Living Street,2
+ورزش، تفریح و فرهنگ,amusement_arcade,بازیگاه,Amusement Arcade,2
+ورزش، تفریح و فرهنگ,fitness_centre,باشگاه بدنسازی,Fitness Centre,2
+ورزش، تفریح و فرهنگ,cinema,سینما,Cinema,2
+ورزش، تفریح و فرهنگ,community_centre,فرهنگسرا,Community Centre,2
+آموزش,music_school,آموزشگاه موسیقی,Music School,1
+آموزش,university,دانشگاه,University,1
+اداری و عمومی,advertising_agency,آژانس تبلیغات,Advertising Agency,1
+اداری و عمومی,post_office,اداره پست,Post Office,1
+اداری و عمومی,moving_company,باربری,Moving Company,1
+اداری و عمومی,ngo,سازمان مردم‌نهاد,Ngo,1
+اداری و عمومی,industrial,صناعتی,Industrial,1
+اداری و عمومی,graphic_design,طراحی گرافیک,Graphic Design,1
+اداری و عمومی,it,فناوری اطلاعات,IT office,1
+اداری و عمومی,lawyer,وکیل,Lawyer,1
+اقامت,hotel,هتل,Hotel,1
+حمل‌ونقل,bicycle_rental,اجاره دوچرخه,Bicycle Rental,1
+حمل‌ونقل,level_crossing,تقاطع راه‌آهن,Level Crossing,1
+حمل‌ونقل,motorcycle_parking,پارک موتورسیکلت,Motorcycle Parking,1
+حمل‌ونقل,terminal,پایانه,Terminal,1
+خدمات شهری و مالی,recycling,بازیافت,Recycling,1
+خدمات شهری و مالی,shelter,پناهگاه,Shelter,1
+خرید و تجارت,pet_grooming,آرایش حیوانات,Pet Grooming,1
+خرید و تجارت,grinding_mill,آسیاب,Grinding Mill,1
+خرید و تجارت,rental,اجاره,Rental,1
+خرید و تجارت,storage_rental,انبار اجاره‌ای,Storage Rental,1
+خرید و تجارت,tobacco,تنباکو,Tobacco,1
+خرید و تجارت,security,خدمات امنیتی,Security,1
+خرید و تجارت,nuts,خشکبار,Nuts,1
+خرید و تجارت,tailor,خیاطی,Tailor,1
+خرید و تجارت,charity,خیریه,Charity,1
+خرید و تجارت,watches,ساعت,Watches,1
+خرید و تجارت,industrial,صناعتی,Industrial,1
+خرید و تجارت,hifi,صوتی و تصویری,Hifi,1
+خرید و تجارت,general,فروشگاه عمومی,General,1
+خرید و تجارت,variety_store,فروشگاه متنوع,Variety Store,1
+خرید و تجارت,frame,قاب‌سازی,Frame,1
+خرید و تجارت,coffee,قهوه‌فروشی,Coffee,1
+خرید و تجارت,sports,لوازم ورزشی,Sports,1
+خرید و تجارت,plumbing,لوله‌کشی,Plumbing,1
+خرید و تجارت,farm,مزرعه,Farm,1
+خرید و تجارت,building_materials,مصالح ساختمانی,Building Materials,1
+خرید و تجارت,motorcycle,موتورسیکلت,Motorcycle,1
+خرید و تجارت,Metal Supplier,نامشخص,Metal Supplier,1
+خرید و تجارت,gift,هدیه‌فروشی,Gift,1
+خرید و تجارت,art,هنر,Art,1
+خرید و تجارت,fuel,پمپ بنزین,Petrol station,1
+خرید و تجارت,books,کتاب‌فروشی,Books,1
+خرید و تجارت,bag,کیف,Bag,1
+خرید و تجارت,shoes,کیف و کفش,Shoes,1
+ساختمان و عارضه,antenna,آنتن,Antenna,1
+ساختمان و عارضه,warehouse,انبار,Warehouse,1
+ساختمان و عارضه,shed,انبارک,Shed,1
+ساختمان و عارضه,transportation,حمل‌ونقل,Transportation,1
+ساختمان و عارضه,metalbending,خم‌کاری فلز,Metalbending,1
+ساختمان و عارضه,chimney,دودکش,Chimney,1
+ساختمان و عارضه,surveillance,دوربین مداربسته,Surveillance,1
+ساختمان و عارضه,service,راه دسترسی,Service,1
+ساختمان و عارضه,hamlet,روستا,Hamlet,1
+ساختمان و عارضه,carport,سایبان خودرو,Carport,1
+ساختمان و عارضه,city,شهر,City,1
+ساختمان و عارضه,suburb,منطقه شهری,Suburb,1
+ساختمان و عارضه,stadium,ورزشگاه,Stadium,1
+ساختمان و عارضه,bridge,پل,Bridge,1
+سایر خدمات,waste_basket,سطل زباله,Waste Basket,1
+سایر خدمات,stage,صحنه,Stage,1
+سایر خدمات,post_box,صندوق پست,Post Box,1
+سلامت و درمان,veterinary,دامپزشک,Veterinary,1
+سلامت و درمان,psychotherapist,روان‌درمانگر,Psychotherapist,1
+سلامت و درمان,physiotherapist,فیزیوتراپی,Physiotherapist,1
+سلامت و درمان,childcare,مهدکودک,Childcare,1
+سلامت و درمان,occupational_therapist,کاردرمانگر,Occupational Therapist,1
+فضای سبز و کاربری زمین,orchard,باغ میوه,Orchard,1
+فضای سبز و کاربری زمین,wood,بیشه,Wood,1
+فضای سبز و کاربری زمین,governmental,دولتی,Governmental,1
+فضای سبز و کاربری زمین,recreation_ground,زمین تفریحی,Recreation Ground,1
+فضای سبز و کاربری زمین,cemetery,قبرستان,Cemetery,1
+فضای سبز و کاربری زمین,military,نظامی,Military,1
+مذهبی,grave_yard,قبرستان,Grave Yard,1
+معابر و علائم ترافیکی,rest_area,استراحتگاه,Rest Area,1
+معابر و علائم ترافیکی,kerb,جدول,Kerb,1
+معابر و علائم ترافیکی,services,خدمات بین‌راهی,Services,1
+معابر و علائم ترافیکی,cycle_barrier,مانع دوچرخه,Cycle Barrier,1
+معابر و علائم ترافیکی,busway,مسیر اتوبوس,Busway,1
+معابر و علائم ترافیکی,cycleway,مسیر دوچرخه,Cycleway,1
+معابر و علائم ترافیکی,mini_roundabout,میدان کوچک,Mini Roundabout,1
+معابر و علائم ترافیکی,pedestrian,گذر پیاده,Pedestrian,1
+ورزش، تفریح و فرهنگ,body_building,بدنسازی,Body Building,1
+ورزش، تفریح و فرهنگ,fitness,تناسب اندام,Fitness,1
+ورزش، تفریح و فرهنگ,bleachers,جایگاه تماشاگر,Bleachers,1
+ورزش، تفریح و فرهنگ,futsal,زمین فوتسال,Futsal,1
+ورزش، تفریح و فرهنگ,events_venue,سالن رویداد,Events Venue,1
+ورزش، تفریح و فرهنگ,sports_hall,سالن ورزشی,Sports Hall,1
+ورزش، تفریح و فرهنگ,arts_centre,مرکز هنری,Arts Centre,1
+گردشگری,aquarium,آکواریوم,Aquarium,1
