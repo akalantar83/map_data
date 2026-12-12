@@ -300,7 +300,7 @@ body{margin:0;font-family:Tahoma,sans-serif;background:#f5f6f8}
 var DATA=__DATA__, COL=__COL__, BD=__BD__, AR=__AR__;
 var CELLS=__CELLS__, CORR=__CORR__, TR=__TR__, DEAD=__DEAD__;
 var map=L.map('map').setView([35.6562,51.2986],13);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri'}).addTo(map);
 var bd=L.geoJSON(BD,{style:{color:'#c0392b',weight:3,fill:false,dashArray:'6 4'}}).addTo(map);
 map.fitBounds(bd.getBounds());
 var ar=L.geoJSON(AR,{style:function(f){return f.properties.level==='10'?
@@ -309,7 +309,7 @@ var ar=L.geoJSON(AR,{style:function(f){return f.properties.level==='10'?
   onEachFeature:function(f,l){l.bindTooltip(f.properties.name+(f.properties.zone?' ('+f.properties.zone+')':''),{sticky:true});}}).addTo(map);
 function heatCol(v){return v>=80?'#b30000':v>=60?'#e34a33':v>=40?'#fc8d59':v>=20?'#fdbb84':v>=10?'#fee8c8':'#fff7ec';}
 function timeCol(m){return m==null?'#bdbdbd':m<=5?'#1a9850':m<=10?'#91cf60':m<=15?'#fee08b':'#d73027';}
-var heat=L.geoJSON(CELLS,{style:function(f){return{color:'#fff',weight:0,fillColor:heatCol(f.properties.heat),fillOpacity:0.72};},
+var heat=L.geoJSON(CELLS,{style:function(f){return{color:'#fff',weight:0,fillColor:heatCol(f.properties.heat),fillOpacity:0.85};},
   onEachFeature:function(f,l){var p=f.properties;l.bindTooltip('امکانات در ۴۰۰ متر: '+p.amen400+'<br>زمان پیاده: '+(p.walk_min!=null?p.walk_min+' دقیقه':'بیش از ۱۵ دقیقه')+'<br>'+(p.nbhd||''),{sticky:true});}});
 var time=L.geoJSON(CELLS,{style:function(f){return{color:'#fff',weight:0,fillColor:timeCol(f.properties.walk_min),fillOpacity:0.7};},
   onEachFeature:function(f,l){l.bindTooltip((f.properties.walk_min!=null?f.properties.walk_min+' دقیقه پیاده':'بیش از ۱۵ دقیقه')+'<br>'+(f.properties.nbhd||''),{sticky:true});}});

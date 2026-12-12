@@ -167,7 +167,7 @@ body{margin:0;font-family:Tahoma,sans-serif;background:#f5f6f8}
 <script>
 var DATA=__DATA__, COL=__COL__, BD=__BD__;
 var map=L.map('map').setView([35.7433,51.2098],13);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri'}).addTo(map);
 var bd=L.geoJSON(BD,{style:{color:'#c0392b',weight:3,fill:false,dashArray:'6 4'}}).addTo(map);
 map.fitBounds(bd.getBounds());
 var cluster=L.markerClusterGroup({chunkedLoading:true,maxClusterRadius:48});

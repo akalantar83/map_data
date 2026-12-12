@@ -34,7 +34,17 @@ print("streets with geometry:", len(lines), "of", len(streets))
 POI_F = [("name", "str:120"), ("name_en", "str:120"), ("group", "str:60"),
          ("category", "str:60"), ("code", "str:40"), ("zone", "str:20"),
          ("nbhd", "str:40"), ("phone", "str:20"), ("website", "str:200"),
-         ("hours", "str:80"), ("osm_id", "str:30")]
+         ("hours", "str:80"), ("osm_id", "str:30"), ("is_service", "int")]
+
+# groups that are destinations people go to; the rest are roads, buildings,
+# land use and transit furniture and must not count as services
+SERVICE_GROUPS = {"خرید و تجارت", "ورزش، تفریح و فرهنگ", "اداری و عمومی", "آموزش",
+                  "خدمات شهری و مالی", "سلامت و درمان", "خوراک و نوشیدنی", "مذهبی",
+                  "گردشگری", "اقامت", "سایر خدمات"}
+
+
+def is_service(group):
+    return 1 if (group or "").strip() in SERVICE_GROUPS else 0
 ST_F = [("name", "str:120"), ("name_en", "str:120"), ("highway", "str:30"),
         ("length_m", "int"), ("lanes", "str:10"), ("surface", "str:20"),
         ("oneway", "str:10"), ("zone", "str:20"), ("nbhd", "str:40"),
@@ -42,6 +52,24 @@ ST_F = [("name", "str:120"), ("name_en", "str:120"), ("highway", "str:30"),
 AR_F = [("name", "str:60"), ("level", "str:5"), ("area_km2", "float"),
         ("zone", "str:20"), ("nbhd_count", "int"), ("nbhd_list", "str:120"),
         ("osm_id", "str:30")]
+# zones have child neighborhoods; neighborhoods have a parent zone and no children
+ZONE_F = [("name", "str:60"), ("level", "str:5"), ("area_km2", "float"),
+          ("nbhd_count", "int"), ("nbhd_list", "str:120"), ("osm_id", "str:30")]
+NBHD_F = [("name", "str:60"), ("level", "str:5"), ("area_km2", "float"),
+          ("zone", "str:20"), ("osm_id", "str:30")]
+DIST_F = [("name", "str:60"), ("area_km2", "float")]
+
+# highway values allowed by OSM; anything else is a mistyped tag
+HWY_OK = {"motorway", "trunk", "primary", "secondary", "tertiary", "unclassified",
+          "residential", "living_street", "service", "services", "pedestrian",
+          "footway", "path", "steps", "cycleway", "track", "construction",
+          "motorway_link", "trunk_link", "primary_link", "secondary_link",
+          "tertiary_link", "corridor", "bridleway"}
+
+
+def norm_highway(h):
+    h = (h or "").strip()
+    return h if h in HWY_OK else "unknown"
 CELL_F = [("id", "int"), ("heat", "float"), ("amen400", "int"), ("key_m", "int"),
           ("walk_min", "float"), ("nbhd", "str:40"), ("zone", "str:20")]
 COR_F = [("rank", "int"), ("name", "str:120"), ("length_km", "float"),
@@ -91,17 +119,29 @@ poi_props = lambda r: {"name": r["name"], "name_en": r["name_en"], "group": r["g
                        "category": r["category"], "code": r["category_code"],
                        "zone": r["zone"], "nbhd": r["neighborhood"],
                        "phone": r["phone_norm"], "website": r["website_norm"],
-                       "hours": r["opening_hours"], "osm_id": r["osm_id"]}
-st_props = lambda s: {"name": s["name"], "name_en": s["name_en"], "highway": s["highway"],
+                       "hours": r["opening_hours"], "osm_id": r["osm_id"],
+                       "is_service": is_service(r["group"])}
+st_props = lambda s: {"name": s["name"], "name_en": s["name_en"], "highway": norm_highway(s["highway"]),
                       "length_m": int(float(s["length_m"] or 0)), "lanes": s["lanes"],
                       "surface": s["surface"], "oneway": s["oneway"],
                       "zone": s["zone"], "nbhd": s["neighborhood"], "osm_id": s["osm_id"]}
-ar_props = lambda a: {"name": a["properties"]["name"], "level": a["properties"]["level"],
-                      "area_km2": a["properties"]["area_km2"],
-                      "zone": a["properties"].get("zone", ""),
-                      "nbhd_count": a["properties"].get("nbhd_count", 0),
-                      "nbhd_list": a["properties"].get("nbhd_list", ""),
-                      "osm_id": a["properties"]["osm_id"]}
+def ar_base(a):
+    p = a["properties"]
+    return {"name": p["name"], "level": p["level"], "area_km2": p["area_km2"],
+            "zone": p.get("zone", ""), "osm_id": p["osm_id"]}
+
+
+def zone_props(a):
+    p = a["properties"]
+    return {"name": p["name"], "level": p["level"], "area_km2": p["area_km2"],
+            "nbhd_count": p.get("nbhd_count", 0),
+            "nbhd_list": p.get("nbhd_list", ""), "osm_id": p["osm_id"]}
+
+
+def nbhd_props(a):
+    p = a["properties"]
+    return {"name": p["name"], "level": p["level"], "area_km2": p["area_km2"],
+            "zone": p.get("zone", ""), "osm_id": p["osm_id"]}
 
 
 def schema(props, geom):
@@ -130,11 +170,11 @@ write(gpkg, "district", "Polygon",
       [{"properties": {"name": "منطقه ۱۸ تهران", "area_km2": 38.158},
         "geometry": district["geometry"]}])
 
-write(gpkg, "zones", "MultiPolygon", AR_F,
-      [{"properties": ar_props(a), "geometry": mapping(multi(shape(a["geometry"])))}
+write(gpkg, "zones", "MultiPolygon", ZONE_F,
+      [{"properties": zone_props(a), "geometry": mapping(multi(shape(a["geometry"])))}
        for a in areas if a["properties"]["level"] == "10"])
-write(gpkg, "neighborhoods", "MultiPolygon", AR_F,
-      [{"properties": ar_props(a), "geometry": mapping(multi(shape(a["geometry"])))}
+write(gpkg, "neighborhoods", "MultiPolygon", NBHD_F,
+      [{"properties": nbhd_props(a), "geometry": mapping(multi(shape(a["geometry"])))}
        for a in areas if a["properties"]["level"] == "11"])
 write(gpkg, "pois", "Point", POI_F,
       [{"properties": poi_props(r), "geometry": mapping(Point(float(r["lon"]), float(r["lat"])))}
@@ -206,12 +246,19 @@ def shp(name, geom, fields, records, geoms, epsg=4326):
 
 shp("pois", shapefile.POINT, POI_F, [poi_props(r) for r in rows],
     [Point(float(r["lon"]), float(r["lat"])) for r in rows])
+SVC = [r for r in rows if is_service(r["group"])]
+print("services:", len(SVC), "of", len(rows))
+shp("services", shapefile.POINT, POI_F, [poi_props(r) for r in SVC],
+    [Point(float(r["lon"]), float(r["lat"])) for r in SVC])
 shp("streets", shapefile.POLYLINE, ST_F, [st_props(want[o]) for o in lines], list(lines.values()))
-shp("neighborhoods", shapefile.POLYGON, AR_F,
-    [ar_props(a) for a in areas if a["properties"]["level"] == "11"],
+shp("district", shapefile.POLYGON, DIST_F,
+    [{"name": "منطقه ۱۸ تهران", "area_km2": 38.158}],
+    [shape(district["geometry"])])
+shp("neighborhoods", shapefile.POLYGON, NBHD_F,
+    [nbhd_props(a) for a in areas if a["properties"]["level"] == "11"],
     [shape(a["geometry"]) for a in areas if a["properties"]["level"] == "11"])
-shp("zones", shapefile.POLYGON, AR_F,
-    [ar_props(a) for a in areas if a["properties"]["level"] == "10"],
+shp("zones", shapefile.POLYGON, ZONE_F,
+    [zone_props(a) for a in areas if a["properties"]["level"] == "10"],
     [shape(a["geometry"]) for a in areas if a["properties"]["level"] == "10"])
 shp("access_cells", shapefile.POLYGON, CELL_F,
     [cell_props(c) for c in cells], [shape(c["geometry"]) for c in cells])
