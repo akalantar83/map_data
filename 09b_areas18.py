@@ -41,7 +41,8 @@ class RH(osmium.SimpleHandler):
             return
         rels[r.id] = {"tags": t,
                       "outer": [m.ref for m in r.members if m.type == "w" and m.role != "inner"],
-                      "inner": [m.ref for m in r.members if m.type == "w" and m.role == "inner"]}
+                      "inner": [m.ref for m in r.members if m.type == "w" and m.role == "inner"],
+                      "subs": [m.ref for m in r.members if m.type == "r"]}
 
 
 RH().apply_file("data/iran.osm.pbf", locations=False)
@@ -101,7 +102,7 @@ for rid, v in rels.items():
                         "reason": "بیرون از مرز منطقه ۱۸"})
         continue
     units.append({"osm_id": f"relation/{rid}", "name": name, "level": lvl,
-                  "place": t.get("place", ""), "geom": inter,
+                  "place": t.get("place", ""), "geom": inter, "subs": v["subs"],
                   "old_km2": area_km2(inter), "note": ""})
 
 print("units before clean:", len(units), "dropped:", len(dropped))
@@ -159,16 +160,50 @@ for u in units:
         u["zone"] = z["name"] if z else ""
         u["zone_osm_id"] = z["osm_id"] if z else ""
 
-# OSM draws zone 5 with the same outline as the Khaleej-e Fars neighbourhood
-by_geom = {}
-for u in units:
-    key = (round(u["geom"].area, 9), round(u["geom"].centroid.x, 9), round(u["geom"].centroid.y, 9))
-    by_geom.setdefault(key, []).append(u)
-for same in by_geom.values():
-    if len(same) > 1 and len({u["level"] for u in same}) > 1:
-        names = "، ".join(u["name"] for u in same)
-        for u in same:
-            u["note"] = f"در OSM مرز {names} یکسان رسم شده است"
+# --------------------------- zone membership (OSM subarea tags) + shape check
+# In OSM every zone is a boundary whose outer ring is the union of its
+# neighbourhoods. Zone 5 has a single neighbourhood, so the two outlines can
+# look like a copy. The check below proves this and catches the opposite case
+# (a neighbourhood inside a zone that is not tagged as its subarea).
+by_id = {u["osm_id"]: u for u in units}
+report["zone_check"] = []
+for z in zones:
+    members = [by_id[f"relation/{s}"] for s in z["subs"]
+               if f"relation/{s}" in by_id and by_id[f"relation/{s}"]["level"] == "11"]
+
+    def shape_diff(ms):
+        if not ms:
+            return None
+        return area_km2(z["geom"].symmetric_difference(unary_union([m["geom"] for m in ms])))
+
+    diff = shape_diff(members)
+    untagged = [u for u in units
+                if u["level"] == "11" and u not in members
+                and z["geom"].contains(u["geom"].representative_point())]
+    added = []
+    # a neighbourhood inside the zone whose area equals the leftover of the
+    # zone ring belongs to this zone, even when OSM forgot the subarea tag
+    if untagged and diff is not None:
+        extra_km2 = sum(u["area_km2"] for u in untagged)
+        if abs(diff - extra_km2) < 0.02:
+            members = members + untagged
+            added = [u["name"] for u in untagged]
+            diff = shape_diff(members)
+            for u in untagged:
+                u["note"] = (f"در OSM برچسب زیرمجموعه بودن در {z['name']} ندارد، "
+                              "ولی هندسه نشان می‌دهد داخل این ناحیه است")
+    z["nbhd_list"] = "، ".join(m["name"] for m in members)
+    z["nbhd_count"] = len(members)
+    report["zone_check"].append({"zone": z["name"], "neighborhoods": z["nbhd_list"],
+                                 "count": z["nbhd_count"],
+                                 "zone_vs_members_km2": diff,
+                                 "inside_but_not_tagged": [u["name"] for u in untagged],
+                                 "added_by_geometry": added})
+    if z["nbhd_count"] == 1 and (diff is None or diff < 0.01):
+        only = members[0]
+        z["note"] = (f"این ناحیه در OSM یک محله دارد ({only['name']})، "
+                      "پس مرز ناحیه و آن محله یکی است")
+        only["note"] = f"تنها محلهٔ {z['name']} است، پس مرز محله و ناحیه یکی است"
 
 # ---------------------------------------------------------------- write files
 feats, meta = [], []
@@ -180,6 +215,9 @@ for u in sorted(units, key=lambda u: (u["level"], -u["area_km2"])):
         props["zone"] = u["zone"]
     if u.get("note"):
         props["note"] = u["note"]
+    if u["level"] == "10":
+        props["nbhd_count"] = u["nbhd_count"]
+        props["nbhd_list"] = u["nbhd_list"]
     feats.append({"type": "Feature", "properties": props, "geometry": mapping(u["geom"])})
     meta.append({**props, "centroid": u["centroid"]})
 

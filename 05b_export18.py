@@ -15,6 +15,15 @@ analysis = json.load(open("data/analysis.json", encoding="utf-8"))
 NB = list(csv.DictReader(open("out/region18_neighborhood_stats.csv", encoding="utf-8-sig")))
 ZS = list(csv.DictReader(open("out/region18_zone_stats.csv", encoding="utf-8-sig")))
 AREAS = json.load(open("data/areas_18_meta.json", encoding="utf-8"))
+ACCESS = list(csv.DictReader(open("out/region18_access.csv", encoding="utf-8-sig")))
+ACC = json.load(open("data/access18.json", encoding="utf-8"))
+CORR = json.load(open("out/region18_corridors.geojson", encoding="utf-8"))["features"]
+CELLS = json.load(open("out/region18_heat_cells.geojson", encoding="utf-8"))
+DEAD = json.load(open("out/region18_dead_ends.geojson", encoding="utf-8"))
+ACC_BY = {a["name"]: a for a in ACCESS}
+TRANSIT = [[float(r["lat"]), float(r["lon"]), r["name"] or r["category"], r["category"]]
+           for r in rows if r["category_code"] in ("bus_stop", "bus_station", "platform",
+                                                   "station", "subway_entrance", "taxi")]
 
 DISTRICT_KM2 = 38.158
 
@@ -53,7 +62,14 @@ HEAD_FONT = Font(color="FFFFFF", bold=True, size=11)
 NUMERIC = {"lat", "lon", "area_m2", "length_m", "pois", "named", "named_pct", "pois_per_km2",
            "pharmacy", "school", "clinic", "park", "mosque", "bank", "supermarket",
            "industrial", "nearest_school_m", "schools_1km", "nearest_pharmacy_m",
-           "pharmacies_1km", "nearest_clinic_m", "clinics_1km", "area_km2", "count"}
+           "pharmacies_1km", "nearest_clinic_m", "clinics_1km", "area_km2", "count",
+           "population", "pop_density", "services", "services_per_km2", "key_services",
+           "key_per_1000", "cov400", "cov800", "gap_index", "walk5", "walk10", "walk15",
+           "walk_min_avg", "foot_km", "foot_pct", "intersections", "inter_per_km2",
+           "dead_ends", "dead_per_km2", "walk_score", "transit_count", "transit_400",
+           "transit_800", "phone_pct",
+           "hours_pct", "contact_pct", "access_deficit", "capacity_deficit",
+           "equity_score", "priority_rank", "length_km", "per_km", "rank"}
 
 
 def sheet(wb, title, cols, data, headers=None):
@@ -179,18 +195,60 @@ sheet(wb, "فهرست انواع", ["group", "category_code", "fa", "en", "count
       {"group": "گروه", "category_code": "کد", "fa": "نام فارسی", "en": "نام انگلیسی",
        "count": "تعداد"})
 
+# ---------------------------------------------------------- access sheets
+ACF = ["name", "zone", "area_km2", "population", "pop_density", "services",
+       "services_per_km2", "key_services", "key_per_1000", "cov400", "cov800", "gap",
+       "gap_index", "walk5", "walk10", "walk15", "walk_min_avg", "foot_pct",
+       "inter_per_km2", "dead_per_km2", "walk_score", "transit_count", "transit_400",
+       "transit_800",
+       "phone_pct", "hours_pct", "contact_pct", "access_deficit", "capacity_deficit",
+       "equity_score", "priority_rank"]
+ACH = {"name": "محله", "zone": "ناحیه", "area_km2": "مساحت (کیلومترمربع)",
+       "population": "جمعیت (سرشماری)", "pop_density": "تراکم نفر در کیلومترمربع",
+       "services": "امکانات و خدمات", "services_per_km2": "خدمت در کیلومترمربع",
+       "key_services": "خدمات کلیدی", "key_per_1000": "خدمت کلیدی به‌ازای ۱۰۰۰ نفر",
+       "cov400": "پوشش ۴۰۰ متر (درصد)", "cov800": "پوشش ۸۰۰ متر (درصد)",
+       "gap": "وضعیت شکاف", "gap_index": "شاخص شکاف (۱۰۰ − پوشش ۸۰۰)",
+       "walk5": "پوشش ۵ دقیقه پیاده (درصد)", "walk10": "پوشش ۱۰ دقیقه (درصد)",
+       "walk15": "پوشش ۱۵ دقیقه (درصد)", "walk_min_avg": "میانگین زمان پیاده تا خدمت (دقیقه)",
+       "foot_pct": "سهم معابر پیاده (درصد)", "inter_per_km2": "تقاطع در کیلومترمربع",
+       "dead_per_km2": "بن‌بست در کیلومترمربع",
+       "walk_score": "شاخص پیاده‌روی (۰ تا ۱۰۰)", "transit_count": "ایستگاه حمل‌ونقل عمومی",
+       "transit_400": "پوشش ایستگاه ۴۰۰ متر (درصد)",
+       "transit_800": "پوشش ایستگاه ۸۰۰ متر (درصد)",
+       "phone_pct": "سهم دارای تلفن (درصد)", "hours_pct": "سهم دارای ساعت کاری (درصد)",
+       "contact_pct": "سهم دارای تلفن یا ساعت (درصد)",
+       "access_deficit": "کمبود دسترسی (۰ تا ۱)", "capacity_deficit": "کمبود ظرفیت (۰ تا ۱)",
+       "equity_score": "شاخص عدالت دسترسی (۰ تا ۱۰۰)", "priority_rank": "رتبه اولویت"}
+sheet(wb, "تحلیل دسترسی", ACF, sorted(ACCESS, key=lambda a: float(a["priority_rank"])), ACH)
+corr_rows = [f["properties"] for f in CORR]
+sheet(wb, "خوشه‌های تجاری", ["rank", "name", "length_km", "services", "per_km"], corr_rows,
+      {"rank": "رتبه", "name": "خیابان", "length_km": "طول (کیلومتر)",
+       "services": "خدمت در ۶۰ متری", "per_km": "خدمت در کیلومتر"})
+
 wb.save("out/region18_pois.xlsx")
 print("xlsx sheets:", len(wb.sheetnames))
 
 # ---------------------------------------------------------------- areas csv
 with open("out/region18_areas.csv", "w", newline="", encoding="utf-8-sig") as f:
     w = csv.DictWriter(f, fieldnames=["name", "level_fa", "area_km2", "zone", "lat", "lon",
-                                      "osm_id", "place", "note"], extrasaction="ignore")
+                                      "osm_id", "place", "nbhd_count", "nbhd_list", "note",
+                                      "population", "key_per_1000", "cov800", "walk_score",
+                                      "equity_score", "priority_rank"],
+                       extrasaction="ignore")
     w.writeheader()
     for a in AREAS:
+        acc = ACC_BY.get(a["name"], {})
         w.writerow({"name": a["name"], "level_fa": a["level_fa"], "area_km2": a["area_km2"],
                     "zone": a.get("zone", ""), "lat": a["centroid"][1], "lon": a["centroid"][0],
-                    "osm_id": a["osm_id"], "place": a.get("place", ""), "note": a.get("note", "")})
+                    "osm_id": a["osm_id"], "place": a.get("place", ""),
+                    "nbhd_count": a.get("nbhd_count", ""), "nbhd_list": a.get("nbhd_list", ""),
+                    "note": a.get("note", ""),
+                    "population": acc.get("population", ""),
+                    "key_per_1000": acc.get("key_per_1000", ""),
+                    "cov800": acc.get("cov800", ""), "walk_score": acc.get("walk_score", ""),
+                    "equity_score": acc.get("equity_score", ""),
+                    "priority_rank": acc.get("priority_rank", "")})
 import shutil
 shutil.copyfile("data/areas_18.geojson", "out/region18_areas.geojson")
 
@@ -217,6 +275,9 @@ map_html = """<!DOCTYPE html>
 body{margin:0;font-family:Tahoma,sans-serif;background:#f5f6f8}
 #head{padding:10px 16px;background:#1f4e78;color:#fff}
 #head b{font-size:17px}
+#legend{position:absolute;bottom:42px;left:12px;z-index:800;background:#fff;padding:8px 10px;
+  font-size:11px;border-radius:5px;box-shadow:0 1px 5px rgba(0,0,0,.3);line-height:1.7}
+#legend i{display:inline-block;width:14px;height:10px;margin-left:4px}
 #bar{padding:8px 16px;background:#fff;border-bottom:1px solid #ddd;font-size:12px;max-height:132px;overflow:auto}
 #bar label{display:inline-block;margin:2px 0 2px 14px;white-space:nowrap;cursor:pointer}
 #map{height:calc(100vh - 180px)}
@@ -226,10 +287,18 @@ body{margin:0;font-family:Tahoma,sans-serif;background:#f5f6f8}
 </style></head><body>
 <div id="head"><b>داده‌های منطقه ۱۸ شهرداری تهران</b> &nbsp;|&nbsp; __N__ رکورد &nbsp;|&nbsp; منبع: OpenStreetMap &nbsp;|&nbsp; مرز محله‌ها: خط چین آبی</div>
 <div id="bar"></div><div id="map"></div>
+<div id="legend"><b>لایهٔ حرارتی امکانات</b><br>
+<i style="background:#b30000"></i>بسیار زیاد <i style="background:#fc8d59"></i>متوسط 
+<i style="background:#fff7ec;border:1px solid #ccc"></i>کم<br>
+<b>زمان پیاده تا نزدیک‌ترین خدمت</b><br>
+<i style="background:#1a9850"></i>تا ۵ دقیقه <i style="background:#fee08b"></i>تا ۱۵ دقیقه 
+<i style="background:#d73027"></i>بیشتر از ۱۵ دقیقه<br>
+<b>بن‌بست</b><br><i style="background:#ce93d8;border-radius:50%"></i>بن‌بست واقعی معبر</div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
 var DATA=__DATA__, COL=__COL__, BD=__BD__, AR=__AR__;
+var CELLS=__CELLS__, CORR=__CORR__, TR=__TR__, DEAD=__DEAD__;
 var map=L.map('map').setView([35.6562,51.2986],13);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
 var bd=L.geoJSON(BD,{style:{color:'#c0392b',weight:3,fill:false,dashArray:'6 4'}}).addTo(map);
@@ -238,6 +307,19 @@ var ar=L.geoJSON(AR,{style:function(f){return f.properties.level==='10'?
   {color:'#1f4e78',weight:2,fill:false}:
   {color:'#5b8db8',weight:1,dashArray:'4 3',fill:false};},
   onEachFeature:function(f,l){l.bindTooltip(f.properties.name+(f.properties.zone?' ('+f.properties.zone+')':''),{sticky:true});}}).addTo(map);
+function heatCol(v){return v>=80?'#b30000':v>=60?'#e34a33':v>=40?'#fc8d59':v>=20?'#fdbb84':v>=10?'#fee8c8':'#fff7ec';}
+function timeCol(m){return m==null?'#bdbdbd':m<=5?'#1a9850':m<=10?'#91cf60':m<=15?'#fee08b':'#d73027';}
+var heat=L.geoJSON(CELLS,{style:function(f){return{color:'#fff',weight:0,fillColor:heatCol(f.properties.heat),fillOpacity:0.72};},
+  onEachFeature:function(f,l){var p=f.properties;l.bindTooltip('امکانات در ۴۰۰ متر: '+p.amen400+'<br>زمان پیاده: '+(p.walk_min!=null?p.walk_min+' دقیقه':'بیش از ۱۵ دقیقه')+'<br>'+(p.nbhd||''),{sticky:true});}});
+var time=L.geoJSON(CELLS,{style:function(f){return{color:'#fff',weight:0,fillColor:timeCol(f.properties.walk_min),fillOpacity:0.7};},
+  onEachFeature:function(f,l){l.bindTooltip((f.properties.walk_min!=null?f.properties.walk_min+' دقیقه پیاده':'بیش از ۱۵ دقیقه')+'<br>'+(f.properties.nbhd||''),{sticky:true});}});
+var corr=L.geoJSON(CORR,{style:{color:'#e67e22',weight:4,opacity:0.85},
+  onEachFeature:function(f,l){l.bindTooltip(f.properties.name+' — '+f.properties.services+' خدمت در ۶۰ متری',{sticky:true});}});
+var transit=L.layerGroup(TR.map(function(t){return L.circleMarker([t[0],t[1]],{radius:5,color:'#000',weight:1,fillColor:'#00bcd4',fillOpacity:0.9}).bindPopup('<b>'+(t[2]||'ایستگاه')+'</b><br>'+t[3]);}));
+var dead=L.geoJSON(DEAD,{pointToLayer:function(f,ll){return L.circleMarker(ll,{radius:3,color:'#4a148c',weight:1,fillColor:'#ce93d8',fillOpacity:0.9});},
+  onEachFeature:function(f,l){l.bindTooltip('بن‌بست — '+(f.properties.nbhd||''),{sticky:true});}});
+heat.addTo(map);
+L.control.layers(null,{"لایه حرارتی امکانات":heat,"زمان پیاده تا خدمت":time,"خوشه‌های تجاری":corr,"حمل‌ونقل عمومی":transit,"بن‌بست‌ها":dead},{collapsed:false,position:'topright'}).addTo(map);
 var cluster=L.markerClusterGroup({chunkedLoading:true,maxClusterRadius:48});
 map.addLayer(cluster);
 var markers={}, active={};
@@ -250,7 +332,7 @@ Object.keys(COL).forEach(function(g){
   bar.appendChild(l);
 });
 DATA.forEach(function(d,i){
-  var m=L.circleMarker([d[0],d[1]],{radius:4,color:COL[d[4]],weight:1,fillColor:COL[d[4]],fillOpacity:.85});
+  var m=L.circleMarker([d[0],d[1]],{radius:3,color:COL[d[4]],weight:1,fillColor:COL[d[4]],fillOpacity:.8});
   m.bindPopup('<div class="pop"><b>'+(d[2]||'(بدون نام)')+'</b><br>'+d[3]+' — '+d[4]+
     '<br>محله: '+(d[9]||'?')+' | ناحیه: '+(d[8]||'?')+
     (d[5]?'<br>تلفن: '+d[5]:'')+(d[6]?'<br>وبگاه: '+d[6]:'')+'<br>'+d[7]+'</div>');
@@ -266,6 +348,11 @@ map_html = (map_html.replace("__DATA__", json.dumps(pts, ensure_ascii=False))
             .replace("__COL__", json.dumps(cmap, ensure_ascii=False))
             .replace("__BD__", json.dumps(boundary, ensure_ascii=False))
             .replace("__AR__", json.dumps(areas_gj, ensure_ascii=False))
+            .replace("__CELLS__", json.dumps(CELLS, ensure_ascii=False, separators=(",", ":")))
+            .replace("__CORR__", json.dumps({"type": "FeatureCollection", "features": CORR},
+                                            ensure_ascii=False, separators=(",", ":")))
+            .replace("__TR__", json.dumps(TRANSIT, ensure_ascii=False, separators=(",", ":")))
+            .replace("__DEAD__", json.dumps(DEAD, ensure_ascii=False, separators=(",", ":")))
             .replace("__N__", format(len(pts), ",")))
 open("out/region18_map.html", "w", encoding="utf-8").write(map_html)
 
@@ -304,6 +391,40 @@ industrial_top = sorted(NB, key=lambda n: -float(n["industrial"]))[:3]
 
 def names(lst, key):
     return "، ".join(f"{x['name']} ({x[key]})" for x in lst)
+
+
+# --------------------------------------------------- access report tables
+gap_top = sorted(ACCESS, key=lambda a: (float(a["cov800"]), float(a["cov400"])))[:8]
+gaprows = "".join(
+    f"<tr><td>{a['name']}</td><td>{a['zone']}</td><td>{a['cov400']}٪</td>"
+    f"<td>{a['cov800']}٪</td><td>{a['key_services']}</td><td>{a['key_per_1000']}</td>"
+    f"<td>{a['gap']}</td></tr>" for a in gap_top)
+poprows = "".join(
+    f"<tr><td>{a['name']}</td><td>{int(a['population']):,}</td>"
+    f"<td>{int(a['pop_density']):,}</td><td>{a['services']}</td>"
+    f"<td>{a['key_services']}</td><td>{a['key_per_1000']}</td></tr>"
+    for a in sorted(ACCESS, key=lambda a: -float(a["key_per_1000"])))
+walkrows = "".join(
+    f"<tr><td>{a['name']}</td><td>{a['walk_score']}</td><td>{a['foot_pct']}٪</td>"
+    f"<td>{a['inter_per_km2']}</td><td>{a['dead_per_km2']}</td>"
+    f"<td>{a['walk_min_avg']}</td></tr>"
+    for a in sorted(ACCESS, key=lambda a: -float(a["walk_score"])))
+timerows = "".join(
+    f"<tr><td>{a['name']}</td><td>{a['walk5']}٪</td><td>{a['walk10']}٪</td>"
+    f"<td>{a['walk15']}٪</td><td>{a['walk_min_avg']}</td></tr>"
+    for a in sorted(ACCESS, key=lambda a: -float(a["walk15"])))
+eqrows = "".join(
+    f"<tr><td>{a['priority_rank']}</td><td>{a['name']}</td><td>{int(a['population']):,}</td>"
+    f"<td>{a['cov800']}٪</td><td>{a['key_per_1000']}</td><td>{a['equity_score']}</td></tr>"
+    for a in sorted(ACCESS, key=lambda a: int(a["priority_rank"])))
+corrrows = "".join(
+    f"<tr><td>{f['properties']['rank']}</td><td>{f['properties']['name']}</td>"
+    f"<td>{f['properties']['length_km']}</td><td>{f['properties']['services']}</td>"
+    f"<td>{f['properties']['per_km']}</td></tr>" for f in CORR)
+trrows = "".join(
+    f"<tr><td>{a['name']}</td><td>{a['transit_count']}</td><td>{a['transit_400']}٪</td>"
+    f"<td>{a['transit_800']}٪</td></tr>"
+    for a in sorted(ACCESS, key=lambda a: -int(a["transit_count"])))
 
 
 report = f"""<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
@@ -354,7 +475,59 @@ tr:nth-child(even){{background:#f7f9fc}}
 <p><b>کمترین سهم رکوردهای دارای نام:</b> {names(worst_named, 'named_pct')}.</p>
 <p><b>دورترین محله از داروخانه:</b> {names(far_pharmacy, 'nearest_pharmacy_m')}.</p>
 <p><b>بیشترین کاربری صناعتی:</b> {names(industrial_top, 'industrial')}. ناحیه ۵ (غرب منطقه) قطب صناعتی است.</p>
-<h2>۷. کیفیت داده</h2>
+<h2>۷. تحلیل شکاف خدمات</h2>
+<p>فاصلهٔ هر نقطه از محله تا نزدیک‌ترین «خدمت کلیدی» سنجیده شد: مدرسه، داروخانه/درمانگاه/بیمارستان،
+پارک/زمین بازی، سوپرمارکت/بقالی، بانک/خودپرداز و محل عبادت. نمونه‌ها روی شبکهٔ ۱۰۰ متری داخل
+هر محله گرفته شدند و فاصله مستقیم است. پوشش ۸۰۰ متر برای کل منطقه {ACC['district_cov800']}٪ است.</p>
+<table><tr><th>محله</th><th>ناحیه</th><th>پوشش ۴۰۰ متر</th><th>پوشش ۸۰۰ متر</th>
+<th>خدمت کلیدی</th><th>به‌ازای ۱۰۰۰ نفر</th><th>وضعیت</th></tr>{gaprows}</table>
+<p><b>آستانه:</b> شکاف شدید یعنی پوشش ۸۰۰ متر کمتر از ۷۵٪. شکاف متوسط یعنی پوشش ۸۰۰ متر کمتر
+از ۹۰٪ یا پوشش ۴۰۰ متر کمتر از ۷۵٪. بقیه بدون شکاف.</p>
+<h2>۸. تراکم به‌ازای جمعیت</h2>
+<p>جمعیت هر محله از جدول محلات شهرداری تهران گرفته شد (نزدیک سرشماری ۱۳۹۵، منبع data.tehran.ir).
+جمع ۱۵ محله {ACC['population']:,} نفر است. مرکز آمار برای کل منطقه در ۱۳۹۵ عدد ۴۱۹٬۸۸۲ نفر را
+داده است. میانگین منطقه {ACC['key_per_1000']} خدمت کلیدی به‌ازای ۱۰۰۰ نفر است.</p>
+<table><tr><th>محله</th><th>جمعیت</th><th>نفر در کیلومترمربع</th><th>همهٔ امکانات</th>
+<th>خدمات کلیدی</th><th>خدمت کلیدی به‌ازای ۱۰۰۰ نفر</th></tr>{poprows}</table>
+<h2>۹. شاخص پیاده‌روی</h2>
+<p>شاخص از سه جزء ساخته شد: دسترسی شبکه‌ای به خدمت (وزن ۰٫۴)، تراکم تقاطع سه‌راه و بیشتر
+(وزن ۰٫۳، هدف ۸۰ تقاطع در کیلومترمربع) و سهم طول معابر پیاده (وزن ۰٫۳، هدف ۱۵٪).</p>
+<p>بن‌بست یعنی گره انتهایی معبر که به هیچ معبر دیگری وصل نیست. گرافی که ساخته شد همهٔ راه‌های
+OSM را دارد، هم نام‌دار و هم بی‌نام. گره‌هایی که فقط یک اتصال دارند ولی به معبر دیگری نزدیک‌تر
+از ۶ متر هستند (تقاطع ثبت‌نشده)، گره‌های با قطعهٔ کوتاه‌تر از ۱۰ متر، راه‌های پارکینگ و راه‌های
+بریده‌شده شمرده نمی‌شوند. از {ACC['dead_ends']['raw_one_link_nodes']:,} گره با یک اتصال،
+{ACC['dead_ends']['real_dead_ends']:,} بن‌بست واقعی ماند. فقط
+{ACC['dead_ends']['near_neighborhood_boundary']} مورد نزدیک مرز محله است، پس گره‌های مرزی
+سبب شمار زیاد نبودند.</p>
+<table><tr><th>محله</th><th>شاخص (۰ تا ۱۰۰)</th><th>سهم معابر پیاده</th>
+<th>تقاطع در کیلومترمربع</th><th>بن‌بست در کیلومترمربع</th>
+<th>میانگین زمان پیاده (دقیقه)</th></tr>{walkrows}</table>
+<h2>۱۰. محدودهٔ دسترسی زمانی</h2>
+<p>زمان پیاده روی شبکهٔ معابر با سرعت ۸۰ متر در دقیقه محاسبه شد (دایکسترا از همهٔ خدمات کلیدی).
+درصد مساحت محله که در ۵، ۱۰ و ۱۵ دقیقه به یک خدمت کلیدی می‌رسد:</p>
+<table><tr><th>محله</th><th>۵ دقیقه</th><th>۱۰ دقیقه</th><th>۱۵ دقیقه</th>
+<th>میانگین زمان (دقیقه)</th></tr>{timerows}</table>
+<h2>۱۱. شاخص عدالت دسترسی</h2>
+<p>این شاخص کمبود دسترسی (۰٫۵)، کمبود ظرفیت خدمت به‌ازای جمعیت (۰٫۳) و اندازهٔ جمعیت (۰٫۲)
+را ترکیب می‌کند. عدد بزرگ‌تر یعنی اولویت بیشتر برای تخصیص منابع.</p>
+<table><tr><th>رتبه</th><th>محله</th><th>جمعیت</th><th>پوشش ۸۰۰ متر</th>
+<th>خدمت به‌ازای ۱۰۰۰ نفر</th><th>شاخص عدالت</th></tr>{eqrows}</table>
+<h2>۱۲. خوشه‌های تجاری</h2>
+<p>برای هر خیابان نام‌دار، شمار امکانات و خدمات در ۶۰ متری و تراکم آن در کیلومتر محاسبه شد.
+{len(CORR)} خیابان برتر:</p>
+<table><tr><th>رتبه</th><th>خیابان</th><th>طول (کیلومتر)</th><th>خدمت در ۶۰ متری</th>
+<th>خدمت در کیلومتر</th></tr>{corrrows}</table>
+<h2>۱۳. حمل‌ونقل عمومی</h2>
+<p>در OpenStreetMap این منطقه {ACC['transit_points']} نقطهٔ حمل‌ونقل عمومی دارد. بیشتر آن‌ها
+ایستگاه اتوبوس با برچسب <code>public_transport=platform</code> هستند. ایستگاه مترو «نعمت آباد»
+در محلهٔ شهید رجایی است.</p>
+<table><tr><th>محله</th><th>تعداد ایستگاه</th><th>پوشش ۴۰۰ متر</th><th>پوشش ۸۰۰ متر</th></tr>{trrows}</table>
+<h2>۱۴. لایهٔ حرارتی امکانات</h2>
+<p>منطقه به {ACC['cells']} سلول ۲۰۰ متری تقسیم شد. برای هر سلول، همهٔ امکانات و خدمات در ۶۰۰ متری
+با وزن گروه و کرنل گاوسی (سیگما ۳۰۰ متر) جمع شدند. نتیجه به ۰ تا ۱۰۰ مقیاس شد.
+همین سلول‌ها زمان پیاده تا نزدیک‌ترین خدمت را هم دارند. هر دو لایه در
+<code>region18_map.html</code> با کلید لایه قابل نمایش است.</p>
+<h2>۱۵. کیفیت داده</h2>
 <table>
 <tr><th>شاخص</th><th>تعداد</th></tr>
 <tr><td>دارای نام</td><td>{stats['named']:,} از {stats['total']:,}</td></tr>
@@ -369,15 +542,27 @@ tr:nth-child(even){{background:#f7f9fc}}
 <tr><td>آدرس خیابان</td><td>{stats['with_addr']:,}</td></tr>
 <tr><td>نوع یکتای دسته‌بندی</td><td>{stats['categories']}</td></tr>
 </table>
-<h2>۸. محدودیت‌ها</h2>
+<h2>۱۶. محدودیت‌ها</h2>
 <div class="note">
 <p><b>این داده از گوگل مپ نیست.</b> استخراج انبوه از Google Maps با شرایط استفاده گوگل مغایر است و
 فقط با Places API و هزینه پرداختی انجام می‌شود. داده بالا از OpenStreetMap است که آزاد است.</p>
 <p>پوشش OpenStreetMap در تهران کامل نیست: {stats['with_phone_valid']:,} رکورد از {stats['total']:,}
-شماره تلفن دارد. مرز ناحیه ۵ در OSM با مرز محله خلیج فارس یکسان رسم شده است.
+شماره تلفن دارد.
+ناحیه ۵ در OSM یک محله دارد (خلیج فارس)، پس مرز ناحیه و محله یکی است؛ این بررسی
+در `data/areas_18_clean_report.json` ثبت شده است.
 محله اسماعیل آباد بیرون از مرز منطقه افتاده و در لایه محله‌ها نیست.</p>
+<p>جمعیت محله‌ها از جدول شهرداری («نزدیک سال ۹۵») است، نه سرشماری نقطه‌به‌نقطه. جمع آن با
+عدد مرکز آمار ۱۳۹۵ حدود ۶۳۳ نفر اختلاف دارد. در OSM محلهٔ «حسینی» سه محلهٔ شهرداری
+(فردوس، نوروزآباد، یافت آباد شمالی) را در یک چندضلعی دارد؛ جمعیت آن‌ها با هم جمع شده است.
+همین موضوع برای «خلیج فارس» (شمالی و جنوبی) هم هست.</p>
+<p>زمان پیاده روی شبکهٔ معابر OSM محاسبه شده است. اگر پیاده‌رو در OSM ثبت نشده باشد، مسیر
+کمی بلندتر می‌شود. فاصلهٔ ۴۰۰/۸۰۰ متر خط مستقیم است، نه مسیر شبکه.</p>
+<p>ایستگاه اتوبوس در OSM کامل نیست و بیشتر با برچسب platform آمده است. پس پوشش حمل‌ونقل
+عمومی کم‌برآورد است و برای برنامه‌ریزی باید با دادهٔ شرکت واحد جایگزین شود.</p>
+<p>جمعیت در مقیاس ساختمان محاسبه نشد: در OSM این منطقه تعداد کمی ساختمان با مساحت دارد و
+تعداد طبقه ثبت نشده است.</p>
 </div>
-<h2>۹. فایل‌های خروجی</h2>
+<h2>۱۷. فایل‌های خروجی</h2>
 <table>
 <tr><th>فایل</th><th>محتوا</th></tr>
 <tr><td>region18_pois.xlsx</td><td>کاربرگ اکسل: خلاصه، شیت هر گروه، محله‌ها، نواحی، فهرست انواع</td></tr>
@@ -386,6 +571,9 @@ tr:nth-child(even){{background:#f7f9fc}}
 <tr><td>region18_pois.geojson</td><td>لایه نقطه‌ای برای GIS</td></tr>
 <tr><td>region18_areas.geojson</td><td>مرز نواحی و محله‌ها</td></tr>
 <tr><td>region18_neighborhood_stats.csv</td><td>آمار و فاصله خدمات هر محله</td></tr>
+<tr><td>region18_access.csv</td><td>جمعیت، شکاف خدمات، پیاده‌روی، عدالت دسترسی و کیفیت تماس هر محله</td></tr>
+<tr><td>region18_heat_cells.geojson</td><td>سلول‌های ۲۰۰ متری حرارتی و زمان پیاده</td></tr>
+<tr><td>region18_corridors.geojson</td><td>کریدورهای تجاری (خطوط خیابان)</td></tr>
 <tr><td>region18_zone_stats.csv</td><td>آمار هر ناحیه</td></tr>
 <tr><td>region18_taxonomy.csv</td><td>فهرست دوزبانه انواع</td></tr>
 <tr><td>region18_map.html</td><td>نقشه تعاملی با فیلتر گروه و مرز محله‌ها</td></tr>

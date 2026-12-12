@@ -1,5 +1,51 @@
 {
  "overlaps_fixed": [],
  "gaps_filled": [],
- "dropped": []
+ "dropped": [],
+ "zone_check": [
+  {
+   "zone": "ناحیه ۵",
+   "neighborhoods": "خلیج فارس",
+   "count": 1,
+   "zone_vs_members_km2": 0.0,
+   "inside_but_not_tagged": [],
+   "added_by_geometry": []
+  },
+  {
+   "zone": "ناحیه ۱",
+   "neighborhoods": "تولید دارو، حسینی، شهرک ولیعصر شمالی، بهداشت",
+   "count": 4,
+   "zone_vs_members_km2": 0.0,
+   "inside_but_not_tagged": [],
+   "added_by_geometry": []
+  },
+  {
+   "zone": "ناحیه ۲",
+   "neighborhoods": "شهید رجایی، شهرک صادقیه، شهرک ولیعصر جنوبی",
+   "count": 3,
+   "zone_vs_members_km2": 0.0,
+   "inside_but_not_tagged": [],
+   "added_by_geometry": []
+  },
+  {
+   "zone": "ناحیه ۳",
+   "neighborhoods": "یافت آباد جنوبی، صاحب الزمان",
+   "count": 2,
+   "zone_vs_members_km2": 0.0,
+   "inside_but_not_tagged": [],
+   "added_by_geometry": []
+  },
+  {
+   "zone": "ناحیه ۴",
+   "neighborhoods": "هفده شهریور، شاد آباد، سعید آباد، شهرک امام خمینی، شمس آباد",
+   "count": 5,
+   "zone_vs_members_km2": 0.0,
+   "inside_but_not_tagged": [
+    "شمس آباد"
+   ],
+   "added_by_geometry": [
+    "شمس آباد"
+   ]
+  }
+ ]
 }

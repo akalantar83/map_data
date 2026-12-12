@@ -1,0 +1,131 @@
+{
+ "population": 419249,
+ "population_source": "جمعیت محله، داده‌نما شهرداری تهران (data.tehran.ir)، نزدیک سرشماری ۱۳۹۵؛ کل منطقه ۴۱۹٬۲۴۹ نفر",
+ "census_2016_sci": 419882,
+ "key_services": 561,
+ "key_per_1000": 1.34,
+ "district_cov800": 90.5,
+ "cells": 957,
+ "cell_m": 200,
+ "thresholds": {
+  "heavy_gap_cov800": 75,
+  "gap_cov800": 90,
+  "gap_cov400": 75,
+  "walk_thresholds_min": [
+   5,
+   10,
+   15
+  ],
+  "walk_speed_m_min": 80
+ },
+ "gap_neighborhoods": [
+  {
+   "name": "خلیج فارس",
+   "cov800": 71.7,
+   "gap": "شکاف شدید"
+  },
+  {
+   "name": "شهید رجایی",
+   "cov800": 99.6,
+   "gap": "شکاف متوسط"
+  },
+  {
+   "name": "سعید آباد",
+   "cov800": 100.0,
+   "gap": "شکاف متوسط"
+  }
+ ],
+ "priority": [
+  {
+   "rank": 1,
+   "name": "خلیج فارس",
+   "score": 39.5
+  },
+  {
+   "rank": 2,
+   "name": "حسینی",
+   "score": 29.6
+  },
+  {
+   "rank": 3,
+   "name": "شهید رجایی",
+   "score": 27.0
+  },
+  {
+   "rank": 4,
+   "name": "شهرک ولیعصر شمالی",
+   "score": 24.4
+  },
+  {
+   "rank": 5,
+   "name": "شمس آباد",
+   "score": 17.6
+  }
+ ],
+ "corridors": [
+  {
+   "name": "بلوار معلم",
+   "services": 133,
+   "per_km": 19.4
+  },
+  {
+   "name": "بزرگراه آیت الله سعیدی",
+   "services": 75,
+   "per_km": 10.8
+  },
+  {
+   "name": "حمیدرضا یادگار",
+   "services": 69,
+   "per_km": 53.5
+  },
+  {
+   "name": "برادران بهرامی",
+   "services": 62,
+   "per_km": 16.2
+  },
+  {
+   "name": "عباسی",
+   "services": 58,
+   "per_km": 70.6
+  },
+  {
+   "name": "رجایی",
+   "services": 57,
+   "per_km": 21.8
+  },
+  {
+   "name": "بلوار الغدیر",
+   "services": 52,
+   "per_km": 5.6
+  },
+  {
+   "name": "بلوار شهیدان طارمی",
+   "services": 47,
+   "per_km": 6.3
+  },
+  {
+   "name": "بلوار خلیج فارس",
+   "services": 46,
+   "per_km": 9.7
+  },
+  {
+   "name": "تختی",
+   "services": 44,
+   "per_km": 47.4
+  }
+ ],
+ "transit_points": 156,
+ "dead_ends": {
+  "method": "one-link nodes on street classes, no other road within 6 m, stub >= 10 m, service aisles excluded",
+  "raw_one_link_nodes": 1670,
+  "real_dead_ends": 1399,
+  "dropped_by_reason": {
+   "dead_end": 1399,
+   "short_stub": 68,
+   "footpath_or_other": 197,
+   "service_aisle": 1,
+   "unlinked_junction": 5
+  },
+  "near_neighborhood_boundary": 27
+ }
+}
