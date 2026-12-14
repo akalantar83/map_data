@@ -1,6 +1,7 @@
 """Exports: Excel workbook, interactive Leaflet map, Persian HTML report, taxonomy."""
 import csv
 import json
+import os
 from collections import Counter, defaultdict
 from datetime import date
 
@@ -21,9 +22,20 @@ CORR = json.load(open("out/region18_corridors.geojson", encoding="utf-8"))["feat
 CELLS = json.load(open("out/region18_heat_cells.geojson", encoding="utf-8"))
 DEAD = json.load(open("out/region18_dead_ends.geojson", encoding="utf-8"))
 ACC_BY = {a["name"]: a for a in ACCESS}
-TRANSIT = [[float(r["lat"]), float(r["lon"]), r["name"] or r["category"], r["category"]]
-           for r in rows if r["category_code"] in ("bus_stop", "bus_station", "platform",
-                                                   "station", "subway_entrance", "taxi")]
+TRANSIT_JSON = "out/region18_transit.geojson"
+if os.path.exists(TRANSIT_JSON):
+    # merged layer: OSM stops plus the official municipality bus stops (13b_extra18.py)
+    TRANSIT = [[f["geometry"]["coordinates"][1], f["geometry"]["coordinates"][0],
+                f["properties"]["name"], f["properties"]["kind"],
+                f["properties"]["src"], f["properties"].get("code", "")]
+               for f in json.load(open(TRANSIT_JSON, encoding="utf-8"))["features"]]
+else:
+    TRANSIT = [[float(r["lat"]), float(r["lon"]), r["name"] or r["category"], r["category"],
+                "OSM", r["osm_id"]]
+               for r in rows if r["category_code"] in ("bus_stop", "bus_station", "platform",
+                                                       "station", "subway_entrance", "taxi")]
+TR_OSM = [t for t in TRANSIT if t[4] != "شهرداری"]
+TR_OFF = [t for t in TRANSIT if t[4] == "شهرداری"]
 
 DISTRICT_KM2 = 38.158
 
@@ -293,12 +305,15 @@ body{margin:0;font-family:Tahoma,sans-serif;background:#f5f6f8}
 <b>زمان پیاده تا نزدیک‌ترین خدمت</b><br>
 <i style="background:#1a9850"></i>تا ۵ دقیقه <i style="background:#fee08b"></i>تا ۱۵ دقیقه 
 <i style="background:#d73027"></i>بیشتر از ۱۵ دقیقه<br>
-<b>بن‌بست</b><br><i style="background:#ce93d8;border-radius:50%"></i>بن‌بست واقعی معبر</div>
+<b>بن‌بست</b><br><i style="background:#ce93d8;border-radius:50%"></i>بن‌بست واقعی معبر<br>
+<b>حمل‌ونقل عمومی</b><br><i style="background:#00bcd4;border-radius:50%"></i>ایستگاه OSM <i style="background:#f5a623;border-radius:50%"></i>ایستگاه شهرداری</div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
 var DATA=__DATA__, COL=__COL__, BD=__BD__, AR=__AR__;
 var CELLS=__CELLS__, CORR=__CORR__, TR=__TR__, DEAD=__DEAD__;
+var TR_OSM=TR.filter(function(t){return t[4]!=='شهرداری';});
+var TR_OFF=TR.filter(function(t){return t[4]==='شهرداری';});
 var map=L.map('map').setView([35.6562,51.2986],13);
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri'}).addTo(map);
 var bd=L.geoJSON(BD,{style:{color:'#c0392b',weight:3,fill:false,dashArray:'6 4'}}).addTo(map);
@@ -315,11 +330,18 @@ var time=L.geoJSON(CELLS,{style:function(f){return{color:'#fff',weight:0,fillCol
   onEachFeature:function(f,l){l.bindTooltip((f.properties.walk_min!=null?f.properties.walk_min+' دقیقه پیاده':'بیش از ۱۵ دقیقه')+'<br>'+(f.properties.nbhd||''),{sticky:true});}});
 var corr=L.geoJSON(CORR,{style:{color:'#e67e22',weight:4,opacity:0.85},
   onEachFeature:function(f,l){l.bindTooltip(f.properties.name+' — '+f.properties.services+' خدمت در ۶۰ متری',{sticky:true});}});
-var transit=L.layerGroup(TR.map(function(t){return L.circleMarker([t[0],t[1]],{radius:5,color:'#000',weight:1,fillColor:'#00bcd4',fillOpacity:0.9}).bindPopup('<b>'+(t[2]||'ایستگاه')+'</b><br>'+t[3]);}));
+function stopDot(t,fill){
+  return L.circleMarker([t[0],t[1]],{radius:t[4]==='شهرداری'?6:5,color:'#000',weight:1,
+    fillColor:fill,fillOpacity:0.95}).bindPopup('<b>'+(t[2]||'ایستگاه')+'</b><br>'+t[3]+
+    '<br>منبع: '+t[4]+(t[5]?'<br>کد: '+t[5].replace('شهرداری ','').replace(/^,+|,+$/g,''):''));}
+var transit=L.layerGroup(TR_OSM.map(function(t){return stopDot(t,'#00bcd4');}));
+var transitOff=L.layerGroup(TR_OFF.map(function(t){return stopDot(t,'#f5a623');}));
 var dead=L.geoJSON(DEAD,{pointToLayer:function(f,ll){return L.circleMarker(ll,{radius:3,color:'#4a148c',weight:1,fillColor:'#ce93d8',fillOpacity:0.9});},
   onEachFeature:function(f,l){l.bindTooltip('بن‌بست — '+(f.properties.nbhd||''),{sticky:true});}});
 heat.addTo(map);
-L.control.layers(null,{"لایه حرارتی امکانات":heat,"زمان پیاده تا خدمت":time,"خوشه‌های تجاری":corr,"حمل‌ونقل عمومی":transit,"بن‌بست‌ها":dead},{collapsed:false,position:'topright'}).addTo(map);
+transit.addTo(map);
+transitOff.addTo(map);
+L.control.layers(null,{"لایه حرارتی امکانات":heat,"زمان پیاده تا خدمت":time,"خوشه‌های تجاری":corr,"حمل‌ونقل عمومی (OSM)":transit,"ایستگاه‌های شهرداری":transitOff,"بن‌بست‌ها":dead},{collapsed:false,position:'topright'}).addTo(map);
 var cluster=L.markerClusterGroup({chunkedLoading:true,maxClusterRadius:48});
 map.addLayer(cluster);
 var markers={}, active={};

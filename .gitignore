@@ -9,3 +9,10 @@ data/*.log
 .venv/
 __pycache__/
 *.pyc
+
+# GHSL built-up raster tiles (downloaded from JRC, 7 MB)
+data/ghsl/
+
+# Official Tehran bus-stop layer (downloaded file geodatabase, 5 MB)
+data/tehran_bus/
+data/aminkalan/

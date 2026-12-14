@@ -17,6 +17,7 @@ access = list(csv.DictReader(open("out/region18_access.csv", encoding="utf-8-sig
 ACC_BY = {a["name"]: a for a in access}
 cells = json.load(open("out/region18_heat_cells.geojson", encoding="utf-8"))["features"]
 corridors = json.load(open("out/region18_corridors.geojson", encoding="utf-8"))["features"]
+transit = json.load(open("out/region18_transit.geojson", encoding="utf-8"))["features"]
 district = json.load(open("data/boundary_18.geojson", encoding="utf-8"))
 district = district.get("features", [district])[0]
 
@@ -49,6 +50,22 @@ ST_F = [("name", "str:120"), ("name_en", "str:120"), ("highway", "str:30"),
         ("length_m", "int"), ("lanes", "str:10"), ("surface", "str:20"),
         ("oneway", "str:10"), ("zone", "str:20"), ("nbhd", "str:40"),
         ("osm_id", "str:30")]
+AMK = list(csv.DictReader(open("out/region18_aminkalan.csv", encoding="utf-8-sig")))
+AMK_BY = {r["neighborhood"]: r for r in AMK}
+AMK_COLS = [c for c in AMK[0] if c not in ("neighborhood", "zone")]
+
+
+def amk_type(col):
+    vals = [r[col] for r in AMK if r[col] not in ("", None)]
+    try:
+        [float(v) for v in vals]
+        return "float"
+    except ValueError:
+        return "str:120"
+
+
+AMK_F = [(c, amk_type(c)) for c in AMK_COLS]
+print("aminkalan indicators:", len(AMK_F), "for", len(AMK), "neighbourhoods")
 AR_F = [("name", "str:60"), ("level", "str:5"), ("area_km2", "float"),
         ("zone", "str:20"), ("nbhd_count", "int"), ("nbhd_list", "str:120"),
         ("osm_id", "str:30")]
@@ -56,7 +73,7 @@ AR_F = [("name", "str:60"), ("level", "str:5"), ("area_km2", "float"),
 ZONE_F = [("name", "str:60"), ("level", "str:5"), ("area_km2", "float"),
           ("nbhd_count", "int"), ("nbhd_list", "str:120"), ("osm_id", "str:30")]
 NBHD_F = [("name", "str:60"), ("level", "str:5"), ("area_km2", "float"),
-          ("zone", "str:20"), ("osm_id", "str:30")]
+          ("zone", "str:20"), ("osm_id", "str:30")] + AMK_F
 DIST_F = [("name", "str:60"), ("area_km2", "float")]
 
 # highway values allowed by OSM; anything else is a mistyped tag
@@ -72,6 +89,8 @@ def norm_highway(h):
     return h if h in HWY_OK else "unknown"
 CELL_F = [("id", "int"), ("heat", "float"), ("amen400", "int"), ("key_m", "int"),
           ("walk_min", "float"), ("nbhd", "str:40"), ("zone", "str:20")]
+TR_F = [("name", "str:120"), ("kind", "str:40"), ("src", "str:12"),
+        ("osm_id", "str:30"), ("code", "str:120")]
 COR_F = [("rank", "int"), ("name", "str:120"), ("length_km", "float"),
          ("services", "int"), ("per_km", "float")]
 AC_F = [("name", "str:60"), ("zone", "str:20"), ("population", "int"),
@@ -140,8 +159,13 @@ def zone_props(a):
 
 def nbhd_props(a):
     p = a["properties"]
-    return {"name": p["name"], "level": p["level"], "area_km2": p["area_km2"],
-            "zone": p.get("zone", ""), "osm_id": p["osm_id"]}
+    d = {"name": p["name"], "level": p["level"], "area_km2": p["area_km2"],
+         "zone": p.get("zone", ""), "osm_id": p["osm_id"]}
+    src = AMK_BY.get(p["name"], {})
+    for c, t in AMK_F:
+        v = src.get(c, "")
+        d[c] = float(v or 0) if t == "float" else (v or "")
+    return d
 
 
 def schema(props, geom):
@@ -192,9 +216,29 @@ def as_multi_line(gj):
     return {"type": "MultiLineString", "coordinates": [gj["coordinates"]]}
 
 
+AMK_GEO = json.load(open("out/region18_aminkalan.geojson", encoding="utf-8"))["features"]
+AMK_G_F = [("layer", "str:60"), ("alias", "str:20"), ("name", "str:120"),
+           ("kind", "str:60"), ("nbhd", "str:40")]
+AMK_AREA_TYPES = {"Polygon", "MultiPolygon"}
+AMK_AREAS = [f for f in AMK_GEO if f["geometry"]["type"] in AMK_AREA_TYPES]
+AMK_LINE_TYPES = {"LineString", "MultiLineString"}
+AMK_LINES = [f for f in AMK_GEO if f["geometry"]["type"] in AMK_LINE_TYPES]
+write(gpkg, "aminkalan_areas", "MultiPolygon", AMK_G_F,
+      [{"properties": {k: f["properties"].get(k, "") for k, _t in AMK_G_F},
+        "geometry": mapping(multi(shape(f["geometry"])))} for f in AMK_AREAS])
 write(gpkg, "service_corridors", "MultiLineString", COR_F,
       [{"properties": cor_props(f), "geometry": as_multi_line(f["geometry"])}
        for f in corridors])
+write(gpkg, "transit_stops", "Point", TR_F,
+      [{"properties": {"name": f["properties"]["name"],
+                        "kind": f["properties"]["kind"],
+                        "src": f["properties"].get("src", "OSM"),
+                        "osm_id": f["properties"]["osm_id"],
+                        "code": f["properties"].get("code", "")},
+        "geometry": f["geometry"]} for f in transit])
+write(gpkg, "aminkalan_lines", "MultiLineString", AMK_G_F,
+      [{"properties": {k: f["properties"].get(k, "") for k, _t in AMK_G_F},
+        "geometry": as_multi_line(f["geometry"])} for f in AMK_LINES])
 print("gpkg layers:", fiona.listlayers(gpkg))
 
 # ----------------------------------------------------------------- shapefile
@@ -204,7 +248,7 @@ SHORT = {"name": "NAME", "name_en": "NAME_EN", "group": "GROUP", "category": "CA
          "website": "WEBSITE", "hours": "HOURS", "osm_id": "OSM_ID",
          "highway": "HIGHWAY", "length_m": "LENGTH_M", "lanes": "LANES",
          "surface": "SURFACE", "oneway": "ONEWAY", "level": "LEVEL",
-         "area_km2": "AREA_KM2"}
+         "area_km2": "AREA_KM2", "kind": "KIND"}
 
 
 def shp(name, geom, fields, records, geoms, epsg=4326):
@@ -264,6 +308,18 @@ shp("access_cells", shapefile.POLYGON, CELL_F,
     [cell_props(c) for c in cells], [shape(c["geometry"]) for c in cells])
 shp("corridors", shapefile.POLYLINE, COR_F,
     [cor_props(f) for f in corridors], [shape(f["geometry"]) for f in corridors])
+shp("transit_stops", shapefile.POINT, TR_F,
+    [{"name": f["properties"]["name"], "kind": f["properties"]["kind"],
+      "src": f["properties"].get("src", "OSM"),
+      "osm_id": f["properties"]["osm_id"],
+      "code": f["properties"].get("code", "")} for f in transit],
+    [Point(*f["geometry"]["coordinates"]) for f in transit])
+shp("aminkalan_areas", shapefile.POLYGON, AMK_G_F,
+    [{k: f["properties"].get(k, "") for k, _t in AMK_G_F} for f in AMK_AREAS],
+    [shape(f["geometry"]) for f in AMK_AREAS])
+shp("aminkalan_lines", shapefile.POLYLINE, AMK_G_F,
+    [{k: f["properties"].get(k, "") for k, _t in AMK_G_F} for f in AMK_LINES],
+    [shape(f["geometry"]) for f in AMK_LINES])
 shp("neighborhood_access", shapefile.POLYGON, AC_F,
     [ac_props(a) for a in areas if a["properties"]["level"] == "11"],
     [shape(a["geometry"]) for a in areas if a["properties"]["level"] == "11"])
