@@ -87,7 +87,6 @@
 ساختمان و عارضه,commercial,ساختمان تجاری,Commercial,9
 معابر و علائم ترافیکی,entrance,ورودی,Entrance,9
 حمل‌ونقل,bus_station,پایانه اتوبوس,Bus Station,8
-سلامت و درمان,hospital,ساختمان بیمارستان,Hospital,8
 سلامت و درمان,doctor,پزشک,Doctor,8
 گردشگری,theme_park,شهربازی,Theme Park,8
 اداری و عمومی,estate_agent,مشاور املاک,Estate Agent,7
@@ -150,6 +149,7 @@
 خرید و تجارت,curtain,پرده,Curtain,3
 ساختمان و عارضه,square,میدان,Square,3
 ساختمان و عارضه,survey_point,نقطه نقشه‌برداری,Survey Point,3
+سلامت و درمان,dentist,دندانپزشک,Dentist,3
 فضای سبز و کاربری زمین,meadow,مرغزار,Meadow,3
 مذهبی,mosque,مسجد,Mosque,3
 معابر و علائم ترافیکی,motorway,بزرگراه,Motorway,3
@@ -182,7 +182,6 @@
 ساختمان و عارضه,flagpole,پرچم,Flagpole,2
 ساختمان و عارضه,substation,پست برق,Substation,2
 سایر خدمات,vehicle_inspection,معاینه فنی,Vehicle Inspection,2
-سلامت و درمان,dentist,دندانپزشک,Dentist,2
 فضای سبز و کاربری زمین,tree,درخت,Tree,2
 فضای سبز و کاربری زمین,quarry,معدن,Quarry,2
 معابر و علائم ترافیکی,traffic_island,جزیره ترافیکی,Traffic Island,2

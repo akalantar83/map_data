@@ -1,9 +1,22 @@
 {
+ "health_note": "OSM lower bound: 20 pharmacies, 10 clinics, 5 hospitals for 419,249 people; no independent free source is more complete (HOT/Iran Healthsites are OSM exports; aminkalan medical adds only 3 duplicate hospital polygons). 8 building=hospital parts inside the 5 hospital compounds were dropped from counts. cov400/cov800 mix all key services; pharm400/pharm800 and care400/care800 are health-only. See 12b_access18.py docstring.",
+ "pharmacies": 20,
+ "clinics_hospitals_doctors": 15,
+ "hospital_building_parts_dropped": [
+  "way/1080926048",
+  "way/1080926050",
+  "way/1080926051",
+  "way/1080929059",
+  "way/1080929060",
+  "way/1152629908",
+  "way/750777569",
+  "way/970866688"
+ ],
  "population": 419249,
  "population_source": "جمعیت محله، داده‌نما شهرداری تهران (data.tehran.ir)، نزدیک سرشماری ۱۳۹۵؛ کل منطقه ۴۱۹٬۲۴۹ نفر",
  "census_2016_sci": 419882,
- "key_services": 561,
- "key_per_1000": 1.34,
+ "key_services": 553,
+ "key_per_1000": 1.32,
  "district_cov800": 90.5,
  "cells": 957,
  "cell_m": 200,
@@ -39,34 +52,34 @@
   {
    "rank": 1,
    "name": "خلیج فارس",
-   "score": 39.5
+   "score": 41.6
   },
   {
    "rank": 2,
    "name": "حسینی",
-   "score": 29.6
+   "score": 29.3
   },
   {
    "rank": 3,
    "name": "شهید رجایی",
-   "score": 27.0
+   "score": 27.3
   },
   {
    "rank": 4,
    "name": "شهرک ولیعصر شمالی",
-   "score": 24.4
+   "score": 24.1
   },
   {
    "rank": 5,
    "name": "شمس آباد",
-   "score": 17.6
+   "score": 17.3
   }
  ],
  "corridors": [
   {
    "name": "بلوار معلم",
-   "services": 133,
-   "per_km": 19.4
+   "services": 134,
+   "per_km": 19.5
   },
   {
    "name": "بزرگراه آیت الله سعیدی",
@@ -104,14 +117,14 @@
    "per_km": 6.3
   },
   {
-   "name": "بلوار خلیج فارس",
-   "services": 46,
-   "per_km": 9.7
-  },
-  {
    "name": "تختی",
    "services": 44,
    "per_km": 47.4
+  },
+  {
+   "name": "بلوار خلیج فارس",
+   "services": 44,
+   "per_km": 9.3
   }
  ],
  "transit_points": 156,

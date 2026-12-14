@@ -1,5 +1,28 @@
 """Service-gap, access, walkability, equity and heat-cell analysis for District 18.
 
+Health facilities (corrected 2026-12)
+  OSM undercounts health care in this district:
+  a full re-scan of data/iran.osm.pbf (amenity/healthcare pharmacy, clinic,
+  hospital, doctors, dentist; building=hospital; Persian name search) finds
+  only 20 pharmacies and 10 clinics inside the boundary, and no independent
+  free source is more complete (HOT/Iran Healthsites are OSM exports;
+  aminkalan medical-area adds only 3 polygons, all duplicates of OSM hospitals;
+  data.tehran.ir publishes no pharmacy/hospital layer). Two real errors were
+  fixed instead:
+  - 13 rows carry category_code "hospital", but 8 are building=hospital
+    polygons inside the 5 real hospital compounds (Fayyaz Bakhsh x6,
+    Imam Ali x1, Hakim Children x1). They are building parts, not facilities:
+    excluded from every count (see HOSPITAL_BUILDING_DUP in 10b_fix18.py).
+  - 1 dentist (node/11974057578) present in the PBF was missing from the
+    POI table; added by 10b_fix18.py. A second candidate, clinic
+    way/640595294 (کلینیک تامین اجتماعی), sits ~500 m north of the district
+    boundary, so it stays out: facilities outside the border are not
+    counted anywhere in this dataset.
+  Health categories are now separate: pharmacy cov400/cov800 and
+  clinic+hospital cov400/cov800 are reported next to the combined key-service
+  coverage (cov400/cov800), so a pharmacy desert is visible even where a
+  school or park is near. Health counts stay a lower bound; see README.
+
 Outputs
   out/region18_access.csv          one row per neighbourhood (the new indicators)
   out/region18_heat_cells.geojson  200 m grid of amenity heat + walking time
@@ -77,6 +100,14 @@ KEY = {
     "money": {"bank", "atm"},
     "worship": {"place_of_worship", "mosque"},
 }
+# health sub-categories (reported separately; see docstring)
+PHARMACY = {"pharmacy"}
+CARE = {"clinic", "hospital", "doctors"}
+# building=hospital polygons inside the 5 hospital compounds: parts of a
+# facility, not facilities themselves (removed from the POI table upstream)
+HOSPITAL_BUILDING_DUP = {"way/750777569", "way/970866688", "way/1080926048",
+                         "way/1080926050", "way/1080926051", "way/1080929059",
+                         "way/1080929060", "way/1152629908"}
 
 # ---------------------------------------------------------------------- input
 rows = list(csv.DictReader(open("out/region18_pois.csv", encoding="utf-8-sig")))
@@ -119,7 +150,10 @@ def utm_pts(r):
 
 # ------------------------------------------------------------------- amenities
 amen, key_pts, transit_pts = [], [], []
+pharm_pts, care_pts = [], []
 for r in rows:
+    if r["osm_id"] in HOSPITAL_BUILDING_DUP:
+        continue  # building part of a hospital compound, not a facility
     code, group = r["category_code"], r["group"]
     if group not in SERVICE_GROUPS or code in INFRA:
         continue
@@ -129,14 +163,23 @@ for r in rows:
     amen.append(item)
     if any(code in s for s in KEY.values()):
         key_pts.append((x, y))
+    if code in PHARMACY:
+        pharm_pts.append((x, y))
+    if code in CARE:
+        care_pts.append((x, y))
     if code in TRANSIT:
         transit_pts.append((x, y))
-print("amenities", len(amen), "key", len(key_pts), "transit", len(transit_pts))
+print("amenities", len(amen), "key", len(key_pts), "transit", len(transit_pts),
+      "| pharmacy", len(pharm_pts), "care", len(care_pts))
 
 AMEN_XY = np.array([(a["x"], a["y"]) for a in amen])
 KEY_XY = np.array(key_pts) if key_pts else np.empty((0, 2))
 TR_XY = np.array(transit_pts) if transit_pts else np.empty((0, 2))
+PH_XY = np.array(pharm_pts) if pharm_pts else np.empty((0, 2))
+CA_XY = np.array(care_pts) if care_pts else np.empty((0, 2))
 KEY_TREE = STRtree([Point(x, y) for x, y in KEY_XY])
+PH_TREE = STRtree([Point(x, y) for x, y in PH_XY]) if len(pharm_pts) else None
+CA_TREE = STRtree([Point(x, y) for x, y in CA_XY]) if len(care_pts) else None
 TR_TREE = STRtree([Point(x, y) for x, y in TR_XY])
 
 
@@ -301,6 +344,18 @@ for n in nbs:
     d_key = [euclid_nearest(KEY_TREE, KEY_XY, x, y) for x, y in tests]
     cov400 = 100 * sum(1 for d in d_key if d <= 400) / len(tests)
     cov800 = 100 * sum(1 for d in d_key if d <= 800) / len(tests)
+    if PH_TREE is not None:
+        ph400 = 100 * sum(1 for x, y in tests if euclid_nearest(PH_TREE, PH_XY, x, y) <= 400) / len(tests)
+        ph800 = 100 * sum(1 for x, y in tests if euclid_nearest(PH_TREE, PH_XY, x, y) <= 800) / len(tests)
+    else:
+        ph400 = ph800 = 0.0
+    if CA_TREE is not None:
+        ca400 = 100 * sum(1 for x, y in tests if euclid_nearest(CA_TREE, CA_XY, x, y) <= 400) / len(tests)
+        ca800 = 100 * sum(1 for x, y in tests if euclid_nearest(CA_TREE, CA_XY, x, y) <= 800) / len(tests)
+    else:
+        ca400 = ca800 = 0.0
+    pharm_n = sum(1 for a in amen if a["code"] in PHARMACY and a["nbhd"] == n["name"])
+    care_n = sum(1 for a in amen if a["code"] in CARE and a["nbhd"] == n["name"])
     wm = [walk_min(KEY_DIST, x, y) for x, y in tests]
     w5 = 100 * sum(1 for m in wm if m <= 5) / len(tests)
     w10 = 100 * sum(1 for m in wm if m <= 10) / len(tests)
@@ -368,6 +423,9 @@ for n in nbs:
         "services": len(sub), "services_per_km2": round(len(sub) / n_area) if n_area else 0,
         "key_services": len(key_sub), "key_per_1000": round(per1000, 2),
         "cov400": round(cov400, 1), "cov800": round(cov800, 1), "gap": gap,
+        "pharm400": round(ph400, 1), "pharm800": round(ph800, 1),
+        "care400": round(ca400, 1), "care800": round(ca800, 1),
+        "pharm_n": pharm_n, "care_n": care_n,
         "gap_index": round(100 - cov800, 1),
         "walk5": round(w5, 1), "walk10": round(w10, 1), "walk15": round(w15, 1),
         "walk_min_avg": round(mean_min, 1),
@@ -394,6 +452,7 @@ for rank, r in enumerate(sorted(results, key=lambda z: -z["equity_score"]), 1):
 RESULTS = {r["name"]: r for r in results}
 FIELDS = ["name", "zone", "area_km2", "population", "pop_density", "pop_note", "services",
           "services_per_km2", "key_services", "key_per_1000", "cov400", "cov800", "gap",
+          "pharm400", "pharm800", "care400", "care800", "pharm_n", "care_n",
           "gap_index", "walk5", "walk10", "walk15", "walk_min_avg", "foot_km", "foot_pct",
           "intersections", "inter_per_km2", "dead_ends", "dead_per_km2", "walk_score",
           "transit_count", "transit_400",
@@ -495,6 +554,15 @@ print("dead ends exported", len(dead_feats))
 # ------------------------------------------------------------------ summary
 district_cov = round(sum(r["cov800"] * r["area_km2"] for r in results) / sum(r["area_km2"] for r in results), 1)
 summary = {
+    "health_note": ("OSM lower bound: 20 pharmacies, 10 clinics, 5 hospitals for "
+                    "419,249 people; no independent free source is more complete "
+                    "(HOT/Iran Healthsites are OSM exports; aminkalan medical "
+                    "adds only 3 duplicate hospital polygons). 8 building=hospital "
+                    "parts inside the 5 hospital compounds were dropped from counts. "
+                    "cov400/cov800 mix all key services; pharm400/pharm800 and "
+                    "care400/care800 are health-only. See 12b_access18.py docstring."),
+    "pharmacies": len(pharm_pts), "clinics_hospitals_doctors": len(care_pts),
+    "hospital_building_parts_dropped": sorted(HOSPITAL_BUILDING_DUP),
     "population": DISTRICT_POP, "population_source": POP_SOURCE,
     "census_2016_sci": 419882, "key_services": total_key,
     "key_per_1000": round(key_rate, 2), "district_cov800": district_cov,

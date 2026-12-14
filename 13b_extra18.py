@@ -414,18 +414,26 @@ SERVICE_GROUPS = {"سلامت و درمان", "آموزش", "خرید و تجا�
 INFRA = {"rail", "switch", "buffer_stop", "level_crossing", "stop_position", "parking",
          "parking_space", "parking_entrance", "motorcycle_parking", "bicycle_parking",
          "fuel", "charging_station"}
+# Health is split, as in 12b_access18.py and 10b_fix18.py: pharmacies are
+# reported on their own, and clinics/hospitals/doctors under care. The old
+# single "درمان" column (pharmacy + clinic + hospital + doctors) hid a
+# pharmacy desert behind a nearby hospital, and must not come back.
 KEY = {"مدرسه": {"school", "school_building"},
-       "درمان": {"pharmacy", "clinic", "hospital", "doctors"},
+       "داروخانه": {"pharmacy"},
+       "درمانگاه و بیمارستان": {"clinic", "hospital", "doctors"},
        "پارک": {"park", "playground", "garden"},
        "خرید روزانه": {"supermarket", "convenience", "bakery", "greengrocer", "butcher"},
        "بانک": {"bank", "atm"},
        "محل عبادت": {"place_of_worship", "mosque"}}
 pois = list(csv.DictReader(open("out/region18_pois.csv", encoding="utf-8-sig")))
 zpop = defaultdict(int)
+# Area per zone is the sum of the UTM areas, rounded like the access table;
+# the stored area_km2 property (geodesic) differs by 0.01 km2 for zones 3-5
+# and must not flip the audit table on a re-run.
 zarea = defaultdict(float)
 for n in nbs:
     zpop[n["zone"]] += n["pop"]
-    zarea[n["zone"]] += n["area_km2"]
+    zarea[n["zone"]] += n["utm"].area / 1e6
 zcount = {z: {k: 0 for k in KEY} for z in zpop}
 zkey = defaultdict(int)
 for r in pois:
