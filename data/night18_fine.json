@@ -1,0 +1,721 @@
+{
+ "source_fine": "SUPR-NTL (MindEarth 2026), 2025 annual, ~137 m, GAN downscaling of NASA Black Marble VIIRS-DNB 2025 + Sentinel-2; Source Cooperative, CC BY 4.0, DOI 10.5281/zenodo.24776933. Model product, clipped at 200 nW/cm2/sr.",
+ "source_coarse": "Annual VIIRS Nighttime Lights V2, 500 m, 2024, Zenodo 17294744 (CC BY 4.0)",
+ "year_fine": 2025,
+ "pixel_m": [
+  111.6,
+  136.9
+ ],
+ "district_cells_137m": 2499,
+ "district_rad_mean_2025": 52.78,
+ "district_rad_median_2025": 53.26,
+ "district_lit_pct_2025": 100.0,
+ "district_bright_pct_2025": 33.7,
+ "district_dark_pct_2025": 0.0,
+ "district_gini_2025": 0.206,
+ "most_lit": [
+  {
+   "name": "هفده شهریور",
+   "rad_mean_2025": 68.65,
+   "bright_pct": 70.8
+  },
+  {
+   "name": "شهرک امام خمینی",
+   "rad_mean_2025": 66.77,
+   "bright_pct": 66.4
+  },
+  {
+   "name": "شهرک صادقیه",
+   "rad_mean_2025": 64.9,
+   "bright_pct": 82.6
+  },
+  {
+   "name": "تولید دارو",
+   "rad_mean_2025": 62.89,
+   "bright_pct": 58.0
+  },
+  {
+   "name": "حسینی",
+   "rad_mean_2025": 55.72,
+   "bright_pct": 24.2
+  }
+ ],
+ "least_lit": [
+  {
+   "name": "سعید آباد",
+   "rad_mean_2025": 34.56,
+   "dark_pct": 0.0
+  },
+  {
+   "name": "شاد آباد",
+   "rad_mean_2025": 40.7,
+   "dark_pct": 0.0
+  },
+  {
+   "name": "صاحب الزمان",
+   "rad_mean_2025": 42.2,
+   "dark_pct": 0.0
+  },
+  {
+   "name": "شهید رجایی",
+   "rad_mean_2025": 45.42,
+   "dark_pct": 0.0
+  },
+  {
+   "name": "یافت آباد جنوبی",
+   "rad_mean_2025": 46.53,
+   "dark_pct": 0.0
+  }
+ ],
+ "most_unequal": [
+  {
+   "name": "سعید آباد",
+   "gini": 0.259,
+   "top10_share": 20.0
+  },
+  {
+   "name": "خلیج فارس",
+   "gini": 0.253,
+   "top10_share": 17.8
+  },
+  {
+   "name": "شاد آباد",
+   "gini": 0.198,
+   "top10_share": 16.2
+  }
+ ],
+ "most_even": [
+  {
+   "name": "حسینی",
+   "gini": 0.061,
+   "top10_share": 12.4
+  },
+  {
+   "name": "شهرک صادقیه",
+   "gini": 0.063,
+   "top10_share": 10.4
+  },
+  {
+   "name": "شمس آباد",
+   "gini": 0.071,
+   "top10_share": 12.6
+  }
+ ],
+ "rank_moves_vs_500m_2024": [
+  {
+   "name": "خلیج فارس",
+   "rank_500m_2024": 6,
+   "rank_137m_2025": 8,
+   "move": -2
+  },
+  {
+   "name": "شهید رجایی",
+   "rank_500m_2024": 11,
+   "rank_137m_2025": 12,
+   "move": -1
+  },
+  {
+   "name": "هفده شهریور",
+   "rank_500m_2024": 4,
+   "rank_137m_2025": 1,
+   "move": 3
+  },
+  {
+   "name": "یافت آباد جنوبی",
+   "rank_500m_2024": 12,
+   "rank_137m_2025": 11,
+   "move": 1
+  },
+  {
+   "name": "شهرک ولیعصر جنوبی",
+   "rank_500m_2024": 9,
+   "rank_137m_2025": 10,
+   "move": -1
+  },
+  {
+   "name": "حسینی",
+   "rank_500m_2024": 3,
+   "rank_137m_2025": 5,
+   "move": -2
+  },
+  {
+   "name": "شهرک ولیعصر شمالی",
+   "rank_500m_2024": 10,
+   "rank_137m_2025": 6,
+   "move": 4
+  },
+  {
+   "name": "تولید دارو",
+   "rank_500m_2024": 5,
+   "rank_137m_2025": 4,
+   "move": 1
+  },
+  {
+   "name": "شمس آباد",
+   "rank_500m_2024": 8,
+   "rank_137m_2025": 9,
+   "move": -1
+  },
+  {
+   "name": "شهرک صادقیه",
+   "rank_500m_2024": 1,
+   "rank_137m_2025": 3,
+   "move": -2
+  }
+ ],
+ "correlations_pearson_r_rad_mean_2025": {
+  "pop_density": 0.3,
+  "density_built": 0.05,
+  "key_per_1000": 0.24,
+  "walk15": 0.31,
+  "transit_800": 0.15,
+  "care800": 0.18,
+  "rad_500m_2024": 0.92
+ },
+ "cell_level_r_rad_vs_ghsl_built": 0.58,
+ "bright_cells": 843,
+ "bright_cells_not_built_share_pct": 24.9,
+ "validation_fine_vs_viirs2024_500m": {
+  "cells": 221,
+  "pearson_r": 0.75,
+  "mean_viirs_2024": 43.43,
+  "mean_fine_2025": 52.49,
+  "ratio_fine_to_viirs": 1.209
+ },
+ "hotspots_top15": [
+  {
+   "nbhd": "خلیج فارس",
+   "lon": 51.2565,
+   "lat": 35.67599,
+   "rad_2025": 118.59,
+   "built_pct": 30.6,
+   "near": {
+    "name": "به پخش",
+    "category": "راه دسترسی",
+    "distance_m": 86
+   }
+  },
+  {
+   "nbhd": "خلیج فارس",
+   "lon": 51.2565,
+   "lat": 35.67722,
+   "rad_2025": 112.64,
+   "built_pct": 16.6,
+   "near": {
+    "name": "راه آهن تهران - تبریز",
+    "category": "ریل راه‌آهن",
+    "distance_m": 126
+   }
+  },
+  {
+   "nbhd": "خلیج فارس",
+   "lon": 51.25773,
+   "lat": 35.67599,
+   "rad_2025": 111.48,
+   "built_pct": 34.4,
+   "near": {
+    "name": "نیک پسندی",
+    "category": "خیابان محلی",
+    "distance_m": 136
+   }
+  },
+  {
+   "nbhd": "خلیج فارس",
+   "lon": 51.23428,
+   "lat": 35.67969,
+   "rad_2025": 107.01,
+   "built_pct": 38.0,
+   "near": {
+    "name": "صنایع خودروسازی پادرا",
+    "category": "ساختمان",
+    "distance_m": 107
+   }
+  },
+  {
+   "nbhd": "خلیج فارس",
+   "lon": 51.2565,
+   "lat": 35.67475,
+   "rad_2025": 106.82,
+   "built_pct": 45.1,
+   "near": {
+    "name": "کارخانه چای ماسوله",
+    "category": "کارگاه",
+    "distance_m": 31
+   }
+  },
+  {
+   "nbhd": "خلیج فارس",
+   "lon": 51.25527,
+   "lat": 35.67722,
+   "rad_2025": 106.8,
+   "built_pct": 24.9,
+   "near": {
+    "name": "راه آهن تهران - تبریز",
+    "category": "ریل راه‌آهن",
+    "distance_m": 97
+   }
+  },
+  {
+   "nbhd": "خلیج فارس",
+   "lon": 51.25773,
+   "lat": 35.67722,
+   "rad_2025": 106.69,
+   "built_pct": 16.7,
+   "near": {
+    "name": "دپارتمان کوشا پلاس",
+    "category": "مشاور املاک",
+    "distance_m": 152
+   }
+  },
+  {
+   "nbhd": "خلیج فارس",
+   "lon": 51.23428,
+   "lat": 35.67846,
+   "rad_2025": 106.21,
+   "built_pct": 39.9,
+   "near": {
+    "name": "شهرک امام رضا",
+    "category": "صناعتی",
+    "distance_m": 73
+   }
+  },
+  {
+   "nbhd": "خلیج فارس",
+   "lon": 51.25403,
+   "lat": 35.67846,
+   "rad_2025": 104.21,
+   "built_pct": 20.0,
+   "near": {
+    "name": "نیک پسندی",
+    "category": "ایستگاه",
+    "distance_m": 137
+   }
+  },
+  {
+   "nbhd": "خلیج فارس",
+   "lon": 51.25527,
+   "lat": 35.67846,
+   "rad_2025": 102.9,
+   "built_pct": 21.8,
+   "near": {
+    "name": "نیک پسندی",
+    "category": "ایستگاه",
+    "distance_m": 32
+   }
+  },
+  {
+   "nbhd": "خلیج فارس",
+   "lon": 51.2528,
+   "lat": 35.67846,
+   "rad_2025": 102.81,
+   "built_pct": 22.3,
+   "near": {
+    "name": "کنارگذر شهید متوسلیان",
+    "category": "خیابان اصلی",
+    "distance_m": 176
+   }
+  },
+  {
+   "nbhd": "خلیج فارس",
+   "lon": 51.23305,
+   "lat": 35.67969,
+   "rad_2025": 102.53,
+   "built_pct": 33.0,
+   "near": {
+    "name": "صنایع خودروسازی پادرا",
+    "category": "ساختمان",
+    "distance_m": 51
+   }
+  },
+  {
+   "nbhd": "خلیج فارس",
+   "lon": 51.23305,
+   "lat": 35.67846,
+   "rad_2025": 102.11,
+   "built_pct": 18.3,
+   "near": {
+    "name": "صنایع خودروسازی پادرا",
+    "category": "ساختمان",
+    "distance_m": 106
+   }
+  },
+  {
+   "nbhd": "خلیج فارس",
+   "lon": 51.25897,
+   "lat": 35.67599,
+   "rad_2025": 101.65,
+   "built_pct": 28.4,
+   "near": {
+    "name": "بخش بستری ۵۰۰ تختخوابی",
+    "category": "ساختمان",
+    "distance_m": 137
+   }
+  },
+  {
+   "nbhd": "خلیج فارس",
+   "lon": 51.25527,
+   "lat": 35.67599,
+   "rad_2025": 101.61,
+   "built_pct": 14.1,
+   "near": {
+    "name": "به پخش",
+    "category": "راه دسترسی",
+    "distance_m": 168
+   }
+  }
+ ],
+ "dark_cells_20": [
+  {
+   "nbhd": "سعید آباد",
+   "lon": 51.28736,
+   "lat": 35.65377,
+   "rad_2025": 15.25,
+   "built_pct": 0.0,
+   "near": {
+    "name": "هاشمی",
+    "category": "خیابان",
+    "distance_m": 75
+   }
+  },
+  {
+   "nbhd": "سعید آباد",
+   "lon": 51.28612,
+   "lat": 35.65377,
+   "rad_2025": 15.77,
+   "built_pct": 0.0,
+   "near": {
+    "name": "هاشمی",
+    "category": "خیابان",
+    "distance_m": 200
+   }
+  },
+  {
+   "nbhd": "سعید آباد",
+   "lon": 51.28736,
+   "lat": 35.65501,
+   "rad_2025": 15.91,
+   "built_pct": 2.0,
+   "near": {
+    "name": "سعید آباد",
+    "category": "محله (نقطه)",
+    "distance_m": 66
+   }
+  },
+  {
+   "nbhd": "سعید آباد",
+   "lon": 51.28489,
+   "lat": 35.65377,
+   "rad_2025": 16.41,
+   "built_pct": 0.0,
+   "near": {
+    "name": "مرز محله",
+    "category": "نامشخص",
+    "distance_m": 228
+   }
+  },
+  {
+   "nbhd": "سعید آباد",
+   "lon": 51.28612,
+   "lat": 35.65501,
+   "rad_2025": 16.69,
+   "built_pct": 0.0,
+   "near": {
+    "name": "سعید آباد",
+    "category": "محله (نقطه)",
+    "distance_m": 107
+   }
+  },
+  {
+   "nbhd": "سعید آباد",
+   "lon": 51.28612,
+   "lat": 35.65254,
+   "rad_2025": 16.85,
+   "built_pct": 1.4,
+   "near": {
+    "name": "هاشمی",
+    "category": "خیابان",
+    "distance_m": 208
+   }
+  },
+  {
+   "nbhd": "شاد آباد",
+   "lon": 51.29599,
+   "lat": 35.65747,
+   "rad_2025": 16.98,
+   "built_pct": 0.0,
+   "near": {
+    "name": "شادآباد",
+    "category": "محله (نقطه)",
+    "distance_m": 151
+   }
+  },
+  {
+   "nbhd": "خلیج فارس",
+   "lon": 51.27995,
+   "lat": 35.65254,
+   "rad_2025": 16.99,
+   "built_pct": 0.5,
+   "near": {
+    "name": "مهتدی غربی",
+    "category": "خیابان اصلی",
+    "distance_m": 89
+   }
+  },
+  {
+   "nbhd": "سعید آباد",
+   "lon": 51.28736,
+   "lat": 35.65254,
+   "rad_2025": 17.0,
+   "built_pct": 1.1,
+   "near": {
+    "name": "هاشمی",
+    "category": "خیابان",
+    "distance_m": 96
+   }
+  },
+  {
+   "nbhd": "خلیج فارس",
+   "lon": 51.27378,
+   "lat": 35.66365,
+   "rad_2025": 17.11,
+   "built_pct": 3.2,
+   "near": {
+    "name": "شهرک الماس",
+    "category": "زمین مسکونی",
+    "distance_m": 203
+   }
+  },
+  {
+   "nbhd": "خلیج فارس",
+   "lon": 51.27748,
+   "lat": 35.66611,
+   "rad_2025": 17.14,
+   "built_pct": 0.0,
+   "near": {
+    "name": "مرز محله",
+    "category": "نامشخص",
+    "distance_m": 575
+   }
+  },
+  {
+   "nbhd": "شاد آباد",
+   "lon": 51.29599,
+   "lat": 35.65871,
+   "rad_2025": 17.16,
+   "built_pct": 0.0,
+   "near": {
+    "name": "لاله زار",
+    "category": "معبر",
+    "distance_m": 131
+   }
+  },
+  {
+   "nbhd": "سعید آباد",
+   "lon": 51.28489,
+   "lat": 35.65254,
+   "rad_2025": 17.17,
+   "built_pct": 5.2,
+   "near": {
+    "name": "مرز محله",
+    "category": "نامشخص",
+    "distance_m": 203
+   }
+  },
+  {
+   "nbhd": "خلیج فارس",
+   "lon": 51.27995,
+   "lat": 35.65747,
+   "rad_2025": 17.26,
+   "built_pct": 0.0,
+   "near": {
+    "name": "کنارگذر بزرگراه شهید بروجردی",
+    "category": "در حال ساخت",
+    "distance_m": 302
+   }
+  },
+  {
+   "nbhd": "خلیج فارس",
+   "lon": 51.27748,
+   "lat": 35.66488,
+   "rad_2025": 17.29,
+   "built_pct": 0.0,
+   "near": {
+    "name": "شهرک الماس",
+    "category": "زمین مسکونی",
+    "distance_m": 629
+   }
+  },
+  {
+   "nbhd": "خلیج فارس",
+   "lon": 51.27378,
+   "lat": 35.66241,
+   "rad_2025": 17.32,
+   "built_pct": 1.2,
+   "near": {
+    "name": "ابوسعید",
+    "category": "خیابان محلی",
+    "distance_m": 221
+   }
+  },
+  {
+   "nbhd": "خلیج فارس",
+   "lon": 51.27378,
+   "lat": 35.66118,
+   "rad_2025": 17.36,
+   "built_pct": 3.1,
+   "near": {
+    "name": "ابوسعید",
+    "category": "خیابان محلی",
+    "distance_m": 266
+   }
+  },
+  {
+   "nbhd": "سعید آباد",
+   "lon": 51.28489,
+   "lat": 35.65501,
+   "rad_2025": 17.38,
+   "built_pct": 0.0,
+   "near": {
+    "name": "سعید آباد",
+    "category": "محله (نقطه)",
+    "distance_m": 236
+   }
+  },
+  {
+   "nbhd": "خلیج فارس",
+   "lon": 51.27872,
+   "lat": 35.66488,
+   "rad_2025": 17.51,
+   "built_pct": 0.0,
+   "near": {
+    "name": "ذوالقدری",
+    "category": "راه دسترسی",
+    "distance_m": 596
+   }
+  },
+  {
+   "nbhd": "سعید آباد",
+   "lon": 51.28859,
+   "lat": 35.65254,
+   "rad_2025": 17.65,
+   "built_pct": 0.0,
+   "near": {
+    "name": "هاشمی",
+    "category": "خیابان",
+    "distance_m": 114
+   }
+  }
+ ],
+ "top_streets": [
+  {
+   "name": "البرز اول",
+   "highway": "service",
+   "length_m": 382,
+   "cells_137m": 3,
+   "rad_mean_2025": 103.1,
+   "lit_pct": 100.0,
+   "bright_pct": 100.0
+  },
+  {
+   "name": "البرز دوم",
+   "highway": "service",
+   "length_m": 388,
+   "cells_137m": 3,
+   "rad_mean_2025": 90.3,
+   "lit_pct": 100.0,
+   "bright_pct": 100.0
+  },
+  {
+   "name": "نیک پسندی",
+   "highway": "tertiary",
+   "length_m": 1575,
+   "cells_137m": 9,
+   "rad_mean_2025": 89.0,
+   "lit_pct": 100.0,
+   "bright_pct": 100.0
+  },
+  {
+   "name": "حسین مزرعه سفیدی پور",
+   "highway": "service",
+   "length_m": 545,
+   "cells_137m": 5,
+   "rad_mean_2025": 86.0,
+   "lit_pct": 100.0,
+   "bright_pct": 100.0
+  },
+  {
+   "name": "شکرالله محسنی",
+   "highway": "residential",
+   "length_m": 544,
+   "cells_137m": 5,
+   "rad_mean_2025": 83.5,
+   "lit_pct": 100.0,
+   "bright_pct": 100.0
+  },
+  {
+   "name": "مستوفی",
+   "highway": "tertiary",
+   "length_m": 613,
+   "cells_137m": 5,
+   "rad_mean_2025": 83.3,
+   "lit_pct": 100.0,
+   "bright_pct": 100.0
+  },
+  {
+   "name": "وزین",
+   "highway": "service",
+   "length_m": 330,
+   "cells_137m": 4,
+   "rad_mean_2025": 83.2,
+   "lit_pct": 100.0,
+   "bright_pct": 100.0
+  },
+  {
+   "name": "یسلیانی",
+   "highway": "tertiary",
+   "length_m": 346,
+   "cells_137m": 3,
+   "rad_mean_2025": 83.0,
+   "lit_pct": 100.0,
+   "bright_pct": 100.0
+  },
+  {
+   "name": "فتح دهم",
+   "highway": "service",
+   "length_m": 361,
+   "cells_137m": 3,
+   "rad_mean_2025": 82.9,
+   "lit_pct": 100.0,
+   "bright_pct": 100.0
+  },
+  {
+   "name": "بزرگراه شهید متوسلیان",
+   "highway": "trunk",
+   "length_m": 6941,
+   "cells_137m": 32,
+   "rad_mean_2025": 82.5,
+   "lit_pct": 100.0,
+   "bright_pct": 93.8
+  },
+  {
+   "name": "کردی",
+   "highway": "residential",
+   "length_m": 382,
+   "cells_137m": 4,
+   "rad_mean_2025": 81.4,
+   "lit_pct": 100.0,
+   "bright_pct": 100.0
+  },
+  {
+   "name": "برادران شوندی",
+   "highway": "residential",
+   "length_m": 717,
+   "cells_137m": 6,
+   "rad_mean_2025": 81.0,
+   "lit_pct": 100.0,
+   "bright_pct": 100.0
+  }
+ ],
+ "streets_total": 319,
+ "limits": "137 m product is a neural-network downscaling of VIIRS, not a direct high-resolution sensor; bright cores are clipped at 200 nW/cm2/sr. It exists only for 2025 in open access, so no 137 m time change is possible. VIIRS VNL v2.2 2025 (real 500 m) requires an EOG account, so real 2024 is the newest real comparison. SDGSAT-1 (40 m/10 m) covers the globe but download needs an SDGSAT account. Radiance is a proxy for activity, not a service measure."
+}

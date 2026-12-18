@@ -1,0 +1,9 @@
+﻿landuse_class,cells,area_ha,rad_mean,rad_median,dim_pct,bright_pct
+not mapped,1032,1577.7,57.0,57.0,1.8,39.1
+green/farm,468,715.5,39.2,36.9,18.6,10.9
+industrial/military,411,628.3,52.0,51.7,20.2,39.7
+green/sport,245,374.6,43.8,43.0,11.0,11.0
+commercial/retail,160,244.6,77.5,81.3,0.0,81.9
+residential,132,201.8,53.5,55.4,0.8,31.8
+"built (OSM, no landuse tag)",49,74.9,62.1,61.3,2.0,53.1
+other_cemetery,2,3.1,41.2,41.2,0.0,0.0
