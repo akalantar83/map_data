@@ -33,7 +33,6 @@
 خرید و تجارت,convenience,بقالی,Convenience,35
 حمل‌ونقل,switch,سوزن ریل,Switch,34
 ساختمان و عارضه,works,کارگاه,Works,33
-آموزش,school,ساختمان مدرسه,School,32
 خرید و تجارت,bakery,نانوایی,Bakery,32
 ساختمان و عارضه,neighbourhood,محله (نقطه),Neighbourhood,32
 معابر و علائم ترافیکی,street_lamp,چراغ خیابان,Street Lamp,31
@@ -108,6 +107,7 @@
 آموزش,driving_school,آموزشگاه رانندگی,Driving School,5
 آموزش,library,کتابخانه,Library,5
 اداری و عمومی,fire_station,آتش‌نشانی,Fire Station,5
+اداری و عمومی,townhall,شهرداری,Townhall,5
 خدمات شهری و مالی,telephone,تلفن عمومی,Telephone,5
 خرید و تجارت,interior_decoration,دکوراسیون,Interior Decoration,5
 خرید و تجارت,pastry,شیرینی‌فروشی,Pastry,5
@@ -124,7 +124,6 @@
 معابر و علائم ترافیکی,yes,ساختمان,Building,5
 اداری و عمومی,water_utility,آبفا,Water Utility,4
 اداری و عمومی,yes,ساختمان,Building,4
-اداری و عمومی,townhall,شهرداری,Townhall,4
 اداری و عمومی,educational_institution,موسسه آموزشی,Educational Institution,4
 اقامت,apartment,آپارتمان مسافرتی,Apartment,4
 حمل‌ونقل,parking_entrance,ورودی پارکینگ,Parking Entrance,4
@@ -194,6 +193,7 @@
 ورزش، تفریح و فرهنگ,community_centre,فرهنگسرا,Community Centre,2
 آموزش,music_school,آموزشگاه موسیقی,Music School,1
 آموزش,university,دانشگاه,University,1
+آموزش,school,ساختمان مدرسه,School,1
 اداری و عمومی,advertising_agency,آژانس تبلیغات,Advertising Agency,1
 اداری و عمومی,post_office,اداره پست,Post Office,1
 اداری و عمومی,moving_company,باربری,Moving Company,1

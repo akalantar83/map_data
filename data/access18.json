@@ -12,11 +12,45 @@
   "way/750777569",
   "way/970866688"
  ],
+ "school_building_parts_dropped": [
+  "way/1032984519",
+  "way/1032984520",
+  "way/1125271606",
+  "way/1161055471",
+  "way/1161395715",
+  "way/1207408524",
+  "way/1207410779",
+  "way/1207410781",
+  "way/1260679848",
+  "way/1384136670",
+  "way/1384136674",
+  "way/1384136675",
+  "way/1431238011",
+  "way/1431238013",
+  "way/506080550",
+  "way/506101685",
+  "way/506101686",
+  "way/506101688",
+  "way/506101691",
+  "way/506184189",
+  "way/506184190",
+  "way/506184191",
+  "way/506184192",
+  "way/506184194",
+  "way/600888927",
+  "way/796343538",
+  "way/965044746",
+  "way/965044747",
+  "way/965044748",
+  "way/965044757",
+  "way/965044758"
+ ],
+ "key_services_note": "All key-service counts (school, bank/atm, bakery in daily, civic) are OSM lower bounds; see module docstring and 10c_fix18.py. Schools corrected 134 -> 103 distinct; townhall 4 -> 5. cov400/cov800 mix all key services.",
  "population": 419249,
  "population_source": "جمعیت محله، داده‌نما شهرداری تهران (data.tehran.ir)، نزدیک سرشماری ۱۳۹۵؛ کل منطقه ۴۱۹٬۲۴۹ نفر",
  "census_2016_sci": 419882,
- "key_services": 553,
- "key_per_1000": 1.32,
+ "key_services": 522,
+ "key_per_1000": 1.25,
  "district_cov800": 90.5,
  "cells": 957,
  "cell_m": 200,
@@ -52,44 +86,44 @@
   {
    "rank": 1,
    "name": "خلیج فارس",
-   "score": 41.6
+   "score": 40.3
   },
   {
    "rank": 2,
    "name": "حسینی",
-   "score": 29.3
+   "score": 33.9
   },
   {
    "rank": 3,
    "name": "شهید رجایی",
-   "score": 27.3
+   "score": 26.4
   },
   {
    "rank": 4,
    "name": "شهرک ولیعصر شمالی",
-   "score": 24.1
+   "score": 24.5
   },
   {
    "rank": 5,
    "name": "شمس آباد",
-   "score": 17.3
+   "score": 16.4
   }
  ],
  "corridors": [
   {
    "name": "بلوار معلم",
-   "services": 134,
-   "per_km": 19.5
+   "services": 133,
+   "per_km": 19.4
   },
   {
    "name": "بزرگراه آیت الله سعیدی",
-   "services": 75,
-   "per_km": 10.8
+   "services": 76,
+   "per_km": 10.9
   },
   {
    "name": "حمیدرضا یادگار",
-   "services": 69,
-   "per_km": 53.5
+   "services": 68,
+   "per_km": 52.8
   },
   {
    "name": "برادران بهرامی",
@@ -98,13 +132,13 @@
   },
   {
    "name": "عباسی",
-   "services": 58,
-   "per_km": 70.6
+   "services": 57,
+   "per_km": 69.4
   },
   {
    "name": "رجایی",
-   "services": 57,
-   "per_km": 21.8
+   "services": 55,
+   "per_km": 21.0
   },
   {
    "name": "بلوار الغدیر",
@@ -117,14 +151,14 @@
    "per_km": 6.3
   },
   {
-   "name": "تختی",
-   "services": 44,
-   "per_km": 47.4
-  },
-  {
    "name": "بلوار خلیج فارس",
    "services": 44,
    "per_km": 9.3
+  },
+  {
+   "name": "سلیمانی",
+   "services": 43,
+   "per_km": 43.3
   }
  ],
  "transit_points": 156,

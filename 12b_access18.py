@@ -23,6 +23,29 @@ Health facilities (corrected 2026-12)
   coverage (cov400/cov800), so a pharmacy desert is visible even where a
   school or park is near. Health counts stay a lower bound; see README.
 
+Non-health key services (checked 2026-12, see 10c_fix18.py)
+  Full PBF re-scan (amenity=school/bank/atm, building=school, shop=bakery,
+  amenity=townhall/police/fire_station/post_office; Persian name search):
+  - Schools: 134 POI rows double-counted 31 building=school parts inside
+    amenity=school compounds; corrected to 103 distinct schools
+    (102 amenity + 1 standalone building way/965044744). Still a lower
+    bound: 0 kindergartens in OSM here, private schools partly unmapped.
+    aminkalan education-center (16 polygons) is a subset, no gain.
+  - Bank/ATM: scan == POI (46 bank, 21 atm). Two «بانک صادرات»/«بانک ملی»
+    nodes are closed (disused:amenity=bank), one «بانک سپه» node is a bus
+    stop; none counts. Still a lower bound: unmapped branches/ATMs exist;
+    no independent free layer covers them (aminkalan has none).
+  - Bakery: 32 in scan == POI. OSM surely misses small neighbourhood
+    bakeries; daily coverage (supermarket/convenience/bakery/...) stays a
+    lower bound. No independent free bakery list was found.
+  - Civic: townhall 4 -> 5 (district office way/547187636 was missing
+    from the POI table; added by 10c_fix18.py). police=10, fire=5 match
+    the scan. post_office=1 is the only OSM post office here and is
+    certainly incomplete; civic counts stay a lower bound.
+  cov400/cov800 mix all key services, so a school/bank/bakery desert can
+  hide behind a nearby park or mosque; use the service audit per zone
+  (region18_service_audit.csv) together with this file.
+
 Outputs
   out/region18_access.csv          one row per neighbourhood (the new indicators)
   out/region18_heat_cells.geojson  200 m grid of amenity heat + walking time
@@ -108,6 +131,19 @@ CARE = {"clinic", "hospital", "doctors"}
 HOSPITAL_BUILDING_DUP = {"way/750777569", "way/970866688", "way/1080926048",
                          "way/1080926050", "way/1080926051", "way/1080929059",
                          "way/1080929060", "way/1152629908"}
+# building=school polygons inside amenity=school compounds (10c_fix18.py)
+SCHOOL_BUILDING_DUP = {"way/506080550", "way/506101685", "way/506101686",
+                       "way/506101688", "way/506101691", "way/506184189",
+                       "way/506184190", "way/506184191", "way/506184192",
+                       "way/506184194", "way/600888927", "way/796343538",
+                       "way/965044746", "way/965044747", "way/965044748",
+                       "way/965044757", "way/965044758", "way/1032984519",
+                       "way/1032984520", "way/1125271606", "way/1161055471",
+                       "way/1161395715", "way/1207408524", "way/1207410779",
+                       "way/1207410781", "way/1260679848", "way/1384136670",
+                       "way/1384136674", "way/1384136675", "way/1431238011",
+                       "way/1431238013"}
+BUILDING_DUP = HOSPITAL_BUILDING_DUP | SCHOOL_BUILDING_DUP
 
 # ---------------------------------------------------------------------- input
 rows = list(csv.DictReader(open("out/region18_pois.csv", encoding="utf-8-sig")))
@@ -152,8 +188,8 @@ def utm_pts(r):
 amen, key_pts, transit_pts = [], [], []
 pharm_pts, care_pts = [], []
 for r in rows:
-    if r["osm_id"] in HOSPITAL_BUILDING_DUP:
-        continue  # building part of a hospital compound, not a facility
+    if r["osm_id"] in BUILDING_DUP:
+        continue  # building part of a facility compound, not a facility
     code, group = r["category_code"], r["group"]
     if group not in SERVICE_GROUPS or code in INFRA:
         continue
@@ -563,6 +599,12 @@ summary = {
                     "care400/care800 are health-only. See 12b_access18.py docstring."),
     "pharmacies": len(pharm_pts), "clinics_hospitals_doctors": len(care_pts),
     "hospital_building_parts_dropped": sorted(HOSPITAL_BUILDING_DUP),
+    "school_building_parts_dropped": sorted(SCHOOL_BUILDING_DUP),
+    "key_services_note": ("All key-service counts (school, bank/atm, bakery in "
+                          "daily, civic) are OSM lower bounds; see module "
+                          "docstring and 10c_fix18.py. Schools corrected "
+                          "134 -> 103 distinct; townhall 4 -> 5. cov400/cov800 "
+                          "mix all key services."),
     "population": DISTRICT_POP, "population_source": POP_SOURCE,
     "census_2016_sci": 419882, "key_services": total_key,
     "key_per_1000": round(key_rate, 2), "district_cov800": district_cov,

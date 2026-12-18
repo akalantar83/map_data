@@ -1,0 +1,47 @@
+{
+ "method": "100 m grid; Euclidean vs street-network Dijkstra on data/raw_roads_all.jsonl graph (all highway ways, named+unnamed); sources snapped to nearest node; off-graph points count as not covered",
+ "sources": {
+  "health_care": 35,
+  "pharmacy": 20,
+  "care": 15,
+  "transit_osm": 156,
+  "transit_merged": 223
+ },
+ "district_area_weighted": {
+  "health_care": {
+   "health_care_euclid400": 26.7,
+   "health_care_euclid800": 60.0,
+   "health_care_net400": 11.8,
+   "health_care_net800": 35.8,
+   "net_minus_euclid800": -24.2
+  },
+  "pharmacy": {
+   "pharmacy_euclid400": 19.1,
+   "pharmacy_euclid800": 50.0,
+   "pharmacy_net400": 8.2,
+   "pharmacy_net800": 29.6,
+   "net_minus_euclid800": -20.4
+  },
+  "care": {
+   "care_euclid400": 14.3,
+   "care_euclid800": 42.2,
+   "care_net400": 5.2,
+   "care_net800": 19.5,
+   "net_minus_euclid800": -22.7
+  },
+  "transit_osm": {
+   "transit_osm_euclid400": 59.8,
+   "transit_osm_euclid800": 87.8,
+   "transit_osm_net400": 31.9,
+   "transit_osm_net800": 64.2,
+   "net_minus_euclid800": -23.6
+  },
+  "transit_merged": {
+   "transit_merged_euclid400": 67.5,
+   "transit_merged_euclid800": 90.4,
+   "transit_merged_net400": 40.6,
+   "transit_merged_net800": 71.2,
+   "net_minus_euclid800": -19.2
+  }
+ }
+}

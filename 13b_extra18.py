@@ -418,6 +418,27 @@ INFRA = {"rail", "switch", "buffer_stop", "level_crossing", "stop_position", "pa
 # reported on their own, and clinics/hospitals/doctors under care. The old
 # single "درمان" column (pharmacy + clinic + hospital + doctors) hid a
 # pharmacy desert behind a nearby hospital, and must not come back.
+# School / bank / bakery / civic are also OSM lower bounds (full PBF re-scan,
+# 2026-12; see 10c_fix18.py and 12b_access18.py docstrings). Schools were
+# corrected from 134 rows to 103 distinct facilities: 31 building=school
+# parts inside amenity=school compounds are dropped below, exactly like the
+# hospital building parts. Bank (46) and ATM (21) match the PBF scan; two
+# closed branches (disused:amenity=bank) do not count. Bakery = 32 (scan ==
+# POI) but small bakeries are partly unmapped. Civic: townhall 5 (district
+# office added by 10c_fix18.py), police 10, fire_station 5, post_office 1
+# (certainly incomplete). No independent free layer for bank/bakery exists
+# (aminkalan has none); aminkalan education-center (16) is a school subset.
+SCHOOL_BUILDING_DUP = {"way/506080550", "way/506101685", "way/506101686",
+                       "way/506101688", "way/506101691", "way/506184189",
+                       "way/506184190", "way/506184191", "way/506184192",
+                       "way/506184194", "way/600888927", "way/796343538",
+                       "way/965044746", "way/965044747", "way/965044748",
+                       "way/965044757", "way/965044758", "way/1032984519",
+                       "way/1032984520", "way/1125271606", "way/1161055471",
+                       "way/1161395715", "way/1207408524", "way/1207410779",
+                       "way/1207410781", "way/1260679848", "way/1384136670",
+                       "way/1384136674", "way/1384136675", "way/1431238011",
+                       "way/1431238013"}
 KEY = {"مدرسه": {"school", "school_building"},
        "داروخانه": {"pharmacy"},
        "درمانگاه و بیمارستان": {"clinic", "hospital", "doctors"},
@@ -437,6 +458,8 @@ for n in nbs:
 zcount = {z: {k: 0 for k in KEY} for z in zpop}
 zkey = defaultdict(int)
 for r in pois:
+    if r["osm_id"] in SCHOOL_BUILDING_DUP:
+        continue  # school building part, not a school (10c_fix18.py)
     if r["group"] not in SERVICE_GROUPS or r["category_code"] in INFRA:
         continue
     z = r["zone"]
