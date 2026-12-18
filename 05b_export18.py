@@ -21,6 +21,8 @@ ACC = json.load(open("data/access18.json", encoding="utf-8"))
 CORR = json.load(open("out/region18_corridors.geojson", encoding="utf-8"))["features"]
 CELLS = json.load(open("out/region18_heat_cells.geojson", encoding="utf-8"))
 DEAD = json.load(open("out/region18_dead_ends.geojson", encoding="utf-8"))
+NIGHT = json.load(open("out/region18_night_cells_fine.geojson", encoding="utf-8"))
+LISA = json.load(open("out/region18_night_lisa.geojson", encoding="utf-8"))
 ACC_BY = {a["name"]: a for a in ACCESS}
 TRANSIT_JSON = "out/region18_transit.geojson"
 if os.path.exists(TRANSIT_JSON):
@@ -289,6 +291,7 @@ map_html = """<!DOCTYPE html>
 <html lang="fa" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>نقشه داده‌های منطقه ۱۸ تهران</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
@@ -297,7 +300,7 @@ body{margin:0;font-family:Tahoma,sans-serif;background:#f5f6f8}
 #head{padding:10px 16px;background:#1f4e78;color:#fff}
 #head b{font-size:17px}
 #legend{position:absolute;bottom:42px;left:12px;z-index:800;background:#fff;padding:8px 10px;
-  font-size:11px;border-radius:5px;box-shadow:0 1px 5px rgba(0,0,0,.3);line-height:1.7}
+  font-size:11px;border-radius:5px;box-shadow:0 1px 5px rgba(0,0,0,.3);line-height:1.7;max-width:330px}
 #legend i{display:inline-block;width:14px;height:10px;margin-left:4px}
 #bar{padding:8px 16px;background:#fff;border-bottom:1px solid #ddd;font-size:12px;max-height:132px;overflow:auto}
 #bar label{display:inline-block;margin:2px 0 2px 14px;white-space:nowrap;cursor:pointer}
@@ -315,12 +318,15 @@ body{margin:0;font-family:Tahoma,sans-serif;background:#f5f6f8}
 <i style="background:#1a9850"></i>تا ۵ دقیقه <i style="background:#fee08b"></i>تا ۱۵ دقیقه 
 <i style="background:#d73027"></i>بیشتر از ۱۵ دقیقه<br>
 <b>بن‌بست</b><br><i style="background:#ce93d8;border-radius:50%"></i>بن‌بست واقعی معبر<br>
-<b>حمل‌ونقل عمومی</b><br><i style="background:#00bcd4;border-radius:50%"></i>ایستگاه OSM <i style="background:#f5a623;border-radius:50%"></i>ایستگاه شهرداری</div>
+<b>حمل‌ونقل عمومی</b><br><i style="background:#00bcd4;border-radius:50%"></i>ایستگاه OSM <i style="background:#f5a623;border-radius:50%"></i>ایستگاه شهرداری<br>
+<b>نور شب ۱۴۰۴ (۱۳۷ متری)</b><br><i style="background:#1b0c41"></i>کم <i style="background:#7a1f6b"></i>متوسط <i style="background:#e3597a"></i>زیاد <i style="background:#f0f921"></i>بسیار زیاد<br>
+<b>خوشه‌های فضایی (LISA)</b><br><i style="background:#ff6e1e"></i>خوشهٔ پرنور (HH) <i style="background:#2878ff"></i>خوشهٔ کم‌نور (LL) <i style="background:#ff28a0"></i>HL <i style="background:#00dcdc"></i>LH</div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
 var DATA=__DATA__, COL=__COL__, BD=__BD__, AR=__AR__;
 var CELLS=__CELLS__, CORR=__CORR__, TR=__TR__, DEAD=__DEAD__;
+var NIGHT=__NIGHT__, LISA=__LISA__;
 var TR_OSM=TR.filter(function(t){return t[4]!=='شهرداری';});
 var TR_OFF=TR.filter(function(t){return t[4]==='شهرداری';});
 var map=L.map('map').setView([35.6562,51.2986],13);
@@ -347,10 +353,19 @@ var transit=L.layerGroup(TR_OSM.map(function(t){return stopDot(t,'#00bcd4');}));
 var transitOff=L.layerGroup(TR_OFF.map(function(t){return stopDot(t,'#f5a623');}));
 var dead=L.geoJSON(DEAD,{pointToLayer:function(f,ll){return L.circleMarker(ll,{radius:3,color:'#4a148c',weight:1,fillColor:'#ce93d8',fillOpacity:0.9});},
   onEachFeature:function(f,l){l.bindTooltip('بن‌بست — '+(f.properties.nbhd||''),{sticky:true});}});
+function nightCol(v){return v>=80?'#f0f921':v>=55?'#e3597a':v>=35?'#7a1f6b':'#1b0c41';}
+var night=L.geoJSON(NIGHT,{style:function(f){return{color:'#fff',weight:0,fillColor:nightCol(f.properties.rad_2025),fillOpacity:0.78};},
+  onEachFeature:function(f,l){var p=f.properties;l.bindTooltip('نور شب ۱۴۰۴ (۱۳۷ متری): '+p.rad_2025+' nW/cm²/sr<br>زمین ساخته‌شده: '+p.built_pct+'٪<br>'+(p.nbhd||''),{sticky:true});}});
+function lisaCol(q){return q==='HH'?'#ff6e1e':q==='LL'?'#2878ff':q==='HL'?'#ff28a0':q==='LH'?'#00dcdc':'#999';}
+function lisaFa(q){return q==='HH'?'خوشهٔ پرنور (HH)':q==='LL'?'خوشهٔ کم‌نور (LL)':q==='HL'?'سلول پرنور کنار کم‌نور (HL)':'سلول کم‌نور کنار پرنور (LH)';}
+var lisa=L.geoJSON(LISA,{style:function(f){return{color:'#fff',weight:0.4,opacity:0.55,fillColor:lisaCol(f.properties.lisa),fillOpacity:0.38};},
+  onEachFeature:function(f,l){var p=f.properties;l.bindTooltip(lisaFa(p.lisa)+'<br>نور: '+p.rad_2025+' nW/cm²/sr<br>ساخته‌شده: '+p.built_pct+'٪<br>'+(p.nbhd||''),{sticky:true});}});
 heat.addTo(map);
 transit.addTo(map);
 transitOff.addTo(map);
-L.control.layers(null,{"لایه حرارتی امکانات":heat,"زمان پیاده تا خدمت":time,"خوشه‌های تجاری":corr,"حمل‌ونقل عمومی (OSM)":transit,"ایستگاه‌های شهرداری":transitOff,"بن‌بست‌ها":dead},{collapsed:false,position:'topright'}).addTo(map);
+night.addTo(map);
+lisa.addTo(map);
+L.control.layers(null,{"لایه حرارتی امکانات":heat,"زمان پیاده تا خدمت":time,"خوشه‌های تجاری":corr,"حمل‌ونقل عمومی (OSM)":transit,"ایستگاه‌های شهرداری":transitOff,"بن‌بست‌ها":dead,"نور شب ۱۴۰۴ (۱۳۷ متری)":night,"خوشه‌های فضایی LISA":lisa},{collapsed:false,position:'topright'}).addTo(map);
 var cluster=L.markerClusterGroup({chunkedLoading:true,maxClusterRadius:48});
 map.addLayer(cluster);
 var markers={}, active={};
@@ -384,6 +399,8 @@ map_html = (map_html.replace("__DATA__", json.dumps(pts, ensure_ascii=False))
                                             ensure_ascii=False, separators=(",", ":")))
             .replace("__TR__", json.dumps(TRANSIT, ensure_ascii=False, separators=(",", ":")))
             .replace("__DEAD__", json.dumps(DEAD, ensure_ascii=False, separators=(",", ":")))
+            .replace("__NIGHT__", json.dumps(NIGHT, ensure_ascii=False, separators=(",", ":")))
+            .replace("__LISA__", json.dumps(LISA, ensure_ascii=False, separators=(",", ":")))
             .replace("__N__", format(len(pts), ",")))
 open("out/region18_map.html", "w", encoding="utf-8").write(map_html)
 

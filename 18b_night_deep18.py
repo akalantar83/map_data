@@ -42,6 +42,7 @@ Outputs
   out/region18_night_roadclass.csv    sampled radiance by highway class
   out/region18_night_landuse.csv      sampled radiance by land-use class
   out/region18_night_deep_map.png     LISA cluster map + neighbourhood borders
+  out/region18_night_lisa.geojson    significant LISA cells (HH/LL/HL/LH) for the map
   data/night18_deep.json              summary, lists, correlations, limits
 """
 import csv
@@ -278,9 +279,27 @@ for i in range(N):
     lisa_p[i] = round(p, 3)
     if p < 0.05:
         lisa[i] = q
+for i in range(N):
     cells[i]["lisa"] = lisa[i]
 print("Moran I", round(I_obs, 3), "p", round(p_global, 3), "two-sided", round(p_global_two, 3))
 print("LISA counts", Counter(lisa))
+
+# LISA cells as GeoJSON for the interactive map
+dxg, dyg = tr.a / 2, abs(tr.e) / 2
+lisa_feats = []
+for c in cells:
+    if c["lisa"] == "none":
+        continue
+    cx, cy = c["lon"], c["lat"]
+    ring = [(cx - dxg, cy - dyg), (cx + dxg, cy - dyg), (cx + dxg, cy + dyg),
+            (cx - dxg, cy + dyg), (cx - dxg, cy - dyg)]
+    lisa_feats.append({"type": "Feature",
+                       "properties": {"lisa": c["lisa"], "rad_2025": c["rad"],
+                                      "built_pct": c["built_pct"], "nbhd": c["nbhd"]},
+                       "geometry": {"type": "Polygon", "coordinates": [ring]}})
+json.dump({"type": "FeatureCollection", "features": lisa_feats},
+          open("out/region18_night_lisa.geojson", "w"), ensure_ascii=False)
+print("LISA features", len(lisa_feats))
 
 
 # ------------------------------------------------------ 2. contiguous clusters
