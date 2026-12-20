@@ -249,8 +249,156 @@ sheet(wb, "خوشه‌های تجاری", ["rank", "name", "length_km", "service
       {"rank": "رتبه", "name": "خیابان", "length_km": "طول (کیلومتر)",
        "services": "خدمت در ۶۰ متری", "per_km": "خدمت در کیلومتر"})
 
+# ---------------------------------------------------------- night sheets
+NL = list(csv.DictReader(open("out/region18_nightlights.csv", encoding="utf-8-sig")))
+NLF = list(csv.DictReader(open("out/region18_nightlights_fine.csv", encoding="utf-8-sig")))
+NCL = list(csv.DictReader(open("out/region18_night_clusters.csv", encoding="utf-8-sig")))
+NDEEP = list(csv.DictReader(open("out/region18_night_deep18.csv", encoding="utf-8-sig")))
+ND = json.load(open("data/night18_deep.json", encoding="utf-8"))
+NF = json.load(open("data/night18_fine.json", encoding="utf-8"))
+N500 = json.load(open("data/night18.json", encoding="utf-8"))
+
+NLH = {"neighborhood": "محله", "zone": "ناحیه", "cells_500m": "پیکسل ۵۰۰ متری",
+       "rad_mean_2014": "میانگین نور ۲۰۱۴", "rad_max_2014": "بیشینه ۲۰۱۴",
+       "lit_2014": "درصد روشن ۲۰۱۴", "rad_mean_2019": "میانگین نور ۲۰۱۹",
+       "rad_max_2019": "بیشینه ۲۰۱۹", "lit_2019": "درصد روشن ۲۰۱۹",
+       "rad_mean_2024": "میانگین نور ۲۰۲۴", "rad_max_2024": "بیشینه ۲۰۲۴",
+       "lit_2024": "درصد روشن ۲۰۲۴", "rad_median_2024": "میانه ۲۰۲۴",
+       "rad_p90_2024": "صدک ۹۰ نور ۲۰۲۴", "bright_2024": "درصد بسیار روشن ۲۰۲۴",
+       "dim_2024": "درصد کم‌نور ۲۰۲۴", "rad_sum_2024": "مجموع نور ۲۰۲۴",
+       "gini_2024": "ضریب جینی ۲۰۲۴", "rad_change": "تغییر نور ۲۰۱۴ تا ۲۰۲۴",
+       "rad_change_pct": "درصد تغییر نور", "lit_change": "تغییر درصد روشن",
+       "population": "جمعیت", "pop_density": "تراکم جمعیت",
+       "density_built": "تراکم ساخت", "key_per_1000": "خدمت کلیدی به‌ازای ۱۰۰۰ نفر",
+       "walk15": "پوشش ۱۵ دقیقه پیاده (درصد)", "transit_800": "پوشش ایستگاه ۸۰۰ متر (درصد)",
+       "care800": "پوشش درمان ۸۰۰ متر (درصد)", "rad_per_1000pop": "نور به‌ازای ۱۰۰۰ نفر"}
+NLF_H = {"neighborhood": "محله", "zone": "ناحیه", "cells_137m": "سلول ۱۳۷ متری",
+         "area_km2": "مساحت (کیلومترمربع)", "rad_mean_2025": "میانگین نور ۲۰۲۵",
+         "rad_median_2025": "میانه نور ۲۰۲۵", "rad_p90_2025": "صدک ۹۰ نور ۲۰۲۵",
+         "rad_max_2025": "بیشینه نور ۲۰۲۵", "rad_std_2025": "انحراف معیار نور ۲۰۲۵",
+         "lit_pct_2025": "درصد روشن ۲۰۲۵", "bright_pct_2025": "درصد بسیار روشن ۲۰۲۵",
+         "dim_pct_2025": "درصد کم‌نور ۲۰۲۵", "dark_pct_2025": "درصد تاریک ۲۰۲۵",
+         "rad_sum_2025": "مجموع نور ۲۰۲۵", "gini_2025": "ضریب جینی ۲۰۲۵",
+         "top10_share_2025": "سهم ۱۰ درصد روشن‌ترین سلول‌ها (درصد)",
+         "population": "جمعیت", "pop_density": "تراکم جمعیت",
+         "density_built": "تراکم ساخت", "key_per_1000": "خدمت کلیدی به‌ازای ۱۰۰۰ نفر",
+         "walk15": "پوشش ۱۵ دقیقه پیاده (درصد)", "transit_800": "پوشش ایستگاه ۸۰۰ متر (درصد)",
+         "care800": "پوشش درمان ۸۰۰ متر (درصد)", "rad_per_1000pop": "نور به‌ازای ۱۰۰۰ نفر",
+         "rad_mean_500m_2024": "میانگین نور ۵۰۰ متری ۲۰۲۴",
+         "fine_vs_coarse_pct": "اختلاف با لایه ۵۰۰ متری (درصد)",
+         "rank_lit_2025": "رتبه روشنایی ۱۳۷ متری", "rank_500m_2024": "رتبه روشنایی ۵۰۰ متری",
+         "rank_move": "تغییر رتبه"}
+NCLH = {"kind": "نوع خوشه", "cells": "تعداد سلول", "area_ha": "مساحت (هکتار)",
+        "nbhd": "محله اصلی", "nbhd_mix": "ترکیب محله‌ها", "lon": "طول جغرافیایی",
+        "lat": "عرض جغرافیایی", "rad_mean": "میانگین نور", "rad_min": "کمینه نور",
+        "rad_max": "بیشینه نور", "built_mean": "میانگین درصد ساخت (GHSL)",
+        "near_poi": "نزدیک‌ترین مکان دیدنی", "poi_dist_m": "فاصله تا آن (متر)",
+        "near_poi2": "مکان دیدنی دوم", "poi2_dist_m": "فاصله تا آن (متر)"}
+NDH = {"neighborhood": "محله", "zone": "ناحیه", "cells": "سلول ۱۳۷ متری",
+       "rad_mean_2025": "میانگین نور ۲۰۲۵", "rad_sum": "مجموع نور ۲۰۲۵",
+       "share_of_district_rad_pct": "سهم از نور منطقه (درصد)", "built_cells": "سلول ساخته‌شده",
+       "built_share_pct": "درصد ساخته‌شده", "built_dim_cells": "سلول ساخته‌شده کم‌نور",
+       "built_dim_share_pct": "درصد ساخته‌شده کم‌نور", "built_dim_ha": "مساحت ساخته‌شده کم‌نور (هکتار)",
+       "built_bright_share_pct": "درصد ساخته‌شده پرنور",
+       "nonbuilt_bright_cells": "سلول ساخته‌نشده پرنور",
+       "nonbuilt_bright_ha": "مساحت ساخته‌نشده پرنور (هکتار)",
+       "lisa_HH": "خوشه پرنور (HH)", "lisa_LL": "خوشه کم‌نور (LL)",
+       "lisa_HL": "پرنور کنار کم‌نور (HL)", "lisa_LH": "کم‌نور کنار پرنور (LH)",
+       "dist_street_mean_m": "میانگین فاصله تا معبر (متر)",
+       "rad_vs_dist_street_r": "همبستگی نور با فاصله تا معبر",
+       "street_km": "طول معبر (کیلومتر)", "street_dark_km": "معبر تاریک (کیلومتر)",
+       "street_dark_pct": "درصد معبر تاریک", "viirs_2014_nw": "نور VIIRS ۲۰۱۴",
+       "viirs_2019_nw": "نور VIIRS ۲۰۱۹", "viirs_2024_nw": "نور VIIRS ۲۰۲۴",
+       "viirs_change_14_24_pct": "درصد تغییر VIIRS", "population": "جمعیت",
+       "pop_density": "تراکم جمعیت", "density_built": "تراکم ساخت",
+       "key_per_1000": "خدمت کلیدی به‌ازای ۱۰۰۰ نفر", "walk15": "پوشش ۱۵ دقیقه پیاده (درصد)",
+       "care800": "پوشش درمان ۸۰۰ متر (درصد)", "rad_per_1000pop": "نور به‌ازای ۱۰۰۰ نفر",
+       "gini_2025": "ضریب جینی ۲۰۲۵", "top10_share_2025": "سهم ۱۰ درصد روشن‌ترین (درصد)",
+       "bright_pct_2025": "درصد بسیار روشن ۲۰۲۵", "rank_rad": "رتبه روشنایی",
+       "rank_built_dim": "رتبه ساخته‌شده کم‌نور", "rank_gini": "رتبه نابرابری نور"}
+NUMERIC.update({"cells_500m", "cells_137m", "area_ha", "area_km2", "rad_mean", "rad_min",
+                "rad_max", "rad_median", "rad_p90", "rad_std", "rad_sum", "lit_pct",
+                "bright_pct", "dim_pct", "dark_pct", "gini", "top10_share", "rank_lit",
+                "rank_500m", "fine_vs_coarse_pct", "built_mean", "poi_dist_m", "poi2_dist_m",
+                "share_of_district_rad_pct", "built_share_pct", "built_dim_share_pct",
+                "built_dim_ha", "built_bright_share_pct", "nonbuilt_bright_cells",
+                "nonbuilt_bright_ha", "lisa_HH", "lisa_LL", "lisa_HL", "lisa_LH",
+                "dist_street_mean_m", "rad_vs_dist_street_r", "street_km", "street_dark_km",
+                "street_dark_pct", "viirs_2014_nw", "viirs_2019_nw", "viirs_2024_nw",
+                "viirs_change_14_24_pct", "rank_rad", "rank_built_dim", "rank_gini",
+                "lit_2014", "lit_2019", "lit_2024", "lit_change", "rank_move",
+                "rad_per_1000pop", "density_built", "key_per_1000", "walk15",
+                "transit_800", "care800", "built_cells", "built_dim_cells",
+                "rad_change", "rad_change_pct", "dim_2024", "bright_2024"})
+TEXT_NIGHT = {"neighborhood", "zone", "nbhd", "nbhd_mix", "near_poi", "near_poi2",
+              "kind", "name", "highway", "lisa"}
+NUMERIC.update({k for k in set(NLH) | set(NLF_H) | set(NDH) | set(NCLH) if k not in TEXT_NIGHT})
+
+# summary sheet for the night work: method, global LISA result, thresholds, limits
+ws = wb.create_sheet("خلاصه نور شب")
+ws.sheet_view.rightToLeft = True
+ws.column_dimensions["A"].width = 46
+ws.column_dimensions["B"].width = 60
+ws["A1"] = "تحلیل نور شب منطقه ۱۸"
+ws["A1"].font = Font(bold=True, size=16, color="1F4E78")
+ws.merge_cells("A1:B1")
+nmeta = [
+    ("منبع نور ۵۰۰ متری", "VIIRS V2 سالانه، ۲۰۱۴، ۲۰۱۹ و ۲۰۲۴ (Zenodo 17294744، CC BY 4.0)"),
+    ("منبع نور ۱۳۷ متری", "SUPR-NTL ۲۰۲۵ (مدل GAN روی VIIRS و Sentinel-2، CC BY 4.0)"),
+    ("مقیاس نور", "nW/cm²/sr؛ سقف محصول ۱۳۷ متری ۲۰۰"),
+    ("سلول‌های ۱۳۷ متری", ND["cells"]),
+    ("مساحت هر سلول (هکتار)", ND["cell_area_ha"]),
+    ("میانگین نور منطقه ۲۰۱۴ (۵۰۰ متری)", N500["district_rad_mean"]["2014"]),
+    ("میانگین نور منطقه ۲۰۲۴ (۵۰۰ متری)", N500["district_rad_mean"]["2024"]),
+    ("میانگین نور ۱۳۷ متری منطقه ۲۰۲۵", NF["district_rad_mean_2025"]),
+    ("درصد سلول بسیار روشن ۲۰۲۵", NF["district_bright_pct_2025"]),
+    ("ضریب جینی نور ۱۳۷ متری ۲۰۲۵", NF["district_gini_2025"]),
+    ("شاخص موران فضایی (Moran I)", ND["morans_I_137m"]),
+    ("p مقدار جایگشتی", ND["morans_I_p_perm"]),
+    ("تعداد جایگشت", 199),
+    ("خوشه پرنور (HH) — سلول", ND["lisa_counts"]["HH"]),
+    ("خوشه پرنور (HH) — هکتار", ND["lisa_area_ha"]["HH"]),
+    ("خوشه کم‌نور (LL) — سلول", ND["lisa_counts"]["LL"]),
+    ("خوشه کم‌نور (LL) — هکتار", ND["lisa_area_ha"]["LL"]),
+    ("سلول HL", ND["lisa_counts"].get("HL", 0)),
+    ("سلول LH", ND["lisa_counts"].get("LH", 0)),
+    ("آستانه کم‌نور در بافت ساخته‌شده", ND["clusters"]["dim_built_threshold_rad"]),
+    ("سلول ساخته‌شده کم‌نور", ND["clusters"]["dark_built_cells"]),
+    ("مساحت ساخته‌شده کم‌نور (هکتار)", ND["clusters"]["dark_built_ha"]),
+    ("سلول ساخته‌نشده پرنور", ND["clusters"]["bright_nonbuilt_cells"]),
+    ("مساحت ساخته‌نشده پرنور (هکتار)", ND["clusters"]["bright_nonbuilt_ha"]),
+    ("همبستگی لایه ۱۳۷ متری با VIIRS ۲۰۲۴", NF["validation_fine_vs_viirs2024_500m"]["pearson_r"]),
+    ("نسبت نور ۱۳۷ متری به ۵۰۰ متری", NF["validation_fine_vs_viirs2024_500m"]["ratio_fine_to_viirs"]),
+    ("همبستگی نور با درصد ساخت", NF["cell_level_r_rad_vs_ghsl_built"]),
+    ("محدودیت", NF["limits"]),
+]
+for i, (k, v) in enumerate(nmeta, 3):
+    c = ws.cell(row=i, column=1, value=k)
+    c.font = Font(bold=True)
+    c.alignment = Alignment(vertical="top")
+    vc = ws.cell(row=i, column=2, value=v)
+    vc.alignment = Alignment(wrap_text=True, vertical="top")
+
+sheet(wb, "نور شب محله", list(NL[0]), NL, NLH)
+sheet(wb, "نور شب ۱۳۷ متری", list(NLF[0]), NLF, NLF_H)
+sheet(wb, "تحلیل نور شب", list(NDEEP[0]), NDEEP, NDH)
+sheet(wb, "خوشه‌های نور شب", list(NCL[0]), NCL, NCLH)
+lisa_rows = []
+for f in LISA["features"]:
+    p = f["properties"]
+    ring = f["geometry"]["coordinates"][0]
+    lon = sum(p[0] for p in ring[:-1]) / (len(ring) - 1)
+    lat = sum(p[1] for p in ring[:-1]) / (len(ring) - 1)
+    lisa_rows.append({"lisa": p["lisa"], "nbhd": p.get("nbhd", ""),
+                      "rad_2025": p.get("rad_2025", ""), "built_pct": p.get("built_pct", ""),
+                      "lon": lon, "lat": lat})
+sheet(wb, "خوشه‌های LISA", ["lisa", "nbhd", "rad_2025", "built_pct", "lon", "lat"],
+      sorted(lisa_rows, key=lambda r: (r["lisa"], r["nbhd"])),
+      {"lisa": "نوع خوشه", "nbhd": "محله", "rad_2025": "نور ۲۰۲۵",
+       "built_pct": "درصد ساخت", "lon": "طول جغرافیایی", "lat": "عرض جغرافیایی"})
+
 wb.save("out/region18_pois.xlsx")
-print("xlsx sheets:", len(wb.sheetnames))
+print("xlsx sheets:", len(wb.sheetnames), wb.sheetnames)
 
 # ---------------------------------------------------------------- areas csv
 with open("out/region18_areas.csv", "w", newline="", encoding="utf-8-sig") as f:
